@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Goldfinch — Customer Relationship Platform</title>
+<meta name="theme-color" content="#022135" />
+<link rel="icon" type="image/png" href="assets/app-icon.png" />
+<link rel="apple-touch-icon" href="assets/app-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/styles.css" />
+<style>
+  :focus-visible { outline: 2px solid var(--focus, #F2C21A); outline-offset: 2px; border-radius: 3px; }
+  a:focus-visible, button:focus-visible, [role="button"]:focus-visible,
+  select:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--focus, #F2C21A); outline-offset: 2px;
+  }
+  :focus:not(:focus-visible) { outline: none; }
+</style>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: { 950:'#011827', 900:'#022135', 800:'#0A3A57', 700:'#114A66', 600:'#23536E' },
+          gold: { 300:'#FDE08A', 400:'#FBD33A', 500:'#F2C21A', 600:'#E0B200', 700:'#B98F00' },
+          taupe:{ 100:'#EFE9E2', 300:'#D7C9BC', 500:'#7E97AA', 700:'#8A7B6B' },
+          cream:{ 50:'#FDFBF7', 100:'#F5EFE6', 200:'#EBE4D5' }
+        },
+        fontFamily: { serif:['"Cormorant Garamond"','Georgia','serif'], sans:['Inter','sans-serif'] }
+      }
+    }
+  }
+</script>
+<style>
+  html, body { scroll-behavior: smooth; }
+  .idx-logo { filter: brightness(0) invert(1); }
+  .hero-gold { color: #FBD33A; }
+</style>
+</head>
+<body class="min-h-screen bg-navy-950 text-white relative">
+
+<!-- Background decoration -->
+<div class="fixed inset-0 opacity-40 pointer-events-none">
+  <div class="absolute top-[-8%] left-1/4 w-[620px] h-[620px] rounded-full" style="background: radial-gradient(circle, rgba(242,194,26,0.18), transparent 70%);"></div>
+  <div class="absolute bottom-[-10%] right-[-6%] w-[560px] h-[560px] rounded-full" style="background: radial-gradient(circle, rgba(82,76,168,0.55), transparent 70%);"></div>
+  <div class="absolute top-1/3 right-1/4 w-[380px] h-[380px] rounded-full" style="background: radial-gradient(circle, rgba(215,201,188,0.10), transparent 70%);"></div>
+</div>
+
+<!-- Top bar -->
+<header class="relative z-10 px-6 md:px-12 py-6 flex items-center justify-between">
+  <a href="index.html" class="flex items-center gap-3">
+    <img src="assets/logo-full.png" alt="Goldfinch Jewelry" class="idx-logo h-12 md:h-14 w-auto" />
+  </a>
+  <div class="text-right hidden md:block">
+    <div class="text-[10px] tracking-widest text-gold-500/70">CUSTOMER RELATIONSHIP PLATFORM</div>
+    <div class="text-[10px] tracking-widest text-white/40">v2.4.1 · Live demo</div>
+  </div>
+</header>
+
+<!-- Hero -->
+<main class="relative z-10 px-6 md:px-12 py-12 md:py-20 max-w-7xl mx-auto">
+  <div class="mb-8">
+    <div class="section-eyebrow text-gold-400 mb-4">— Live Demo · 2026</div>
+    <h1 class="serif text-5xl md:text-7xl leading-[1.05] mb-6 text-white">
+      Customer Relationship<br/>
+      <span class="italic hero-gold">Platform</span> for Goldfinch.
+    </h1>
+    <p class="text-white/75 text-lg max-w-2xl leading-relaxed">
+      A CRM-first web app for HQ &amp; store managers, plus a self-service member portal for every Goldfinch customer.
+      No install, no app store — both open in any browser.
+    </p>
+  </div>
+
+  <!-- Entry cards -->
+  <div class="grid md:grid-cols-2 gap-6 mt-12">
+
+    <a href="admin.html" onclick="try{localStorage.removeItem('gf_crm_role')}catch(e){}" class="group block p-8 md:p-10 rounded-2xl border border-gold-500/25 bg-gradient-to-br from-navy-800/80 to-navy-950 hover:border-gold-500/70 transition-all hover:-translate-y-1">
+      <div class="flex items-start justify-between mb-8">
+        <div class="w-12 h-12 rounded-xl bg-gold-500/15 flex items-center justify-center text-gold-400">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" class="w-6 h-6"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        </div>
+        <span class="text-[10px] tracking-widest text-gold-400/80">CRM · ADMIN WEB APP</span>
+      </div>
+      <h2 class="serif text-3xl md:text-4xl mb-3 text-white">Admin CRM</h2>
+      <p class="text-white/65 text-sm mb-6 leading-relaxed">
+        Customers, segments, follow-ups, installments, campaigns, broadcasts, loyalty rules, manual sales upload, and reports — one workspace for HQ &amp; store managers.
+      </p>
+      <div class="flex flex-wrap gap-2 mb-6">
+        <span class="text-[10px] px-2.5 py-1 rounded-full bg-white/8 text-white/70">12,847 members</span>
+        <span class="text-[10px] px-2.5 py-1 rounded-full bg-white/8 text-white/70">67 outlets</span>
+        <span class="text-[10px] px-2.5 py-1 rounded-full bg-white/8 text-white/70">WhatsApp · SMS · Email</span>
+        <span class="text-[10px] px-2.5 py-1 rounded-full bg-white/8 text-white/70">POS upload</span>
+      </div>
+      <div class="flex items-center gap-2 text-gold-400 text-sm font-medium group-hover:gap-3 transition-all">
+        Open admin CRM
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="w-4 h-4"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </a>
+
+    <a href="member.html" class="group block p-8 md:p-10 rounded-2xl border border-gold-500/25 bg-gradient-to-br from-navy-800/80 to-navy-950 hover:border-gold-500/70 transition-all hover:-translate-y-1">
+      <div class="flex items-start justify-between mb-8">
+        <div class="w-12 h-12 rounded-xl bg-gold-500/15 flex items-center justify-center text-gold-400">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" class="w-6 h-6"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12" y2="18.5"/></svg>
+        </div>
+        <span class="text-[10px] tracking-widest text-gold-400/80">MEMBER WEB PORTAL</span>
+      </div>
+      <h2 class="serif text-3xl md:text-4xl mb-3 text-white">Member Portal</h2>
+      <p class="text-white/65 text-sm mb-6 leading-relaxed">
+        Web portal for every Goldfinch customer — points balance, installment tracking, vouchers, and a scannable membership card. Opens in any browser, no install needed.
+      </p>
+      <div class="flex flex-wrap gap-2 mb-6">
+        <span class="text-[10px] px-2.5 py-1 rounded-full bg-white/8 text-white/70">Mobile-first</span>
+        <span class="text-[10px] px-2.5 py-1 rounded-full bg-white/8 text-white/70">Scannable card</span>
+        <span class="text-[10px] px-2.5 py-1 rounded-full bg-white/8 text-white/70">Tier ladder</span>
+        <span class="text-[10px] px-2.5 py-1 rounded-full bg-white/8 text-white/70">Vouchers</span>
+      </div>
+      <div class="flex items-center gap-2 text-gold-400 text-sm font-medium group-hover:gap-3 transition-all">
+        Open as Tan Wei Ming
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="w-4 h-4"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Footer / quote -->
+  <div class="mt-20 pt-8 border-t border-white/10">
+    <p class="serif italic text-xl md:text-2xl text-white/70 leading-relaxed max-w-3xl">
+      "Where heritage meets innovation, every piece tells a story."
+    </p>
+    <div class="mt-6 text-[11px] tracking-widest text-white/35 uppercase">Goldfinch Jewelry · Affordable Luxury for Everyone</div>
+  </div>
+</main>
+
+</body>
+</html>
