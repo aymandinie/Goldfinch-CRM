@@ -996,6 +996,76 @@ function confirmRedeemPoints(cost, value){
   route();
 }
 
+// ---- Referral credit → voucher conversion ----------------------------------------------------
+// Referral rewards accrue as a POOL of credit (RM 2/g, voucher-only). The member converts it into
+// vouchers in RM 10 steps; each conversion mints an Active voucher into Rewards and draws the pool
+// down. Never cash. me.referralConverted tracks how much of the earned pool has been converted.
+let REF_CONVERT_AMT = 10;
+function referralCreditMax(){
+  const me = GF_DATA.me;
+  const earned = (typeof referralTotals === 'function') ? referralTotals(me.id).earned : (me.referralEarned || 0);
+  return Math.floor(Math.max(0, earned - (me.referralConverted || 0)) / 10) * 10;   // whole RM 10 units
+}
+function openReferralConvert(){
+  const max = referralCreditMax();
+  if (max < 10){ toast('You need at least RM 10 of referral credit to convert', 'warn'); return; }
+  REF_CONVERT_AMT = Math.min(Math.max(10, REF_CONVERT_AMT), max);
+  openSheet(referralConvertInner(max));
+}
+function referralConvertInner(max){
+  const amt = REF_CONVERT_AMT;
+  const chip = (v,label) => `<button type="button" onclick="setReferralConvert(${v},${max})" class="text-[11px] px-3 py-1.5 rounded-full ${amt===v?'bg-gold-500 text-navy-950 font-medium':'text-slate-300'}" style="${amt===v?'':'background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)'}">${label}</button>`;
+  const stepBtn = (delta,sym,off) => `<button type="button" onclick="stepReferralConvert(${delta},${max})" ${off?'disabled':''} class="w-11 h-11 rounded-full flex items-center justify-center text-2xl ${off?'opacity-30':''}" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)">${sym}</button>`;
+  return `
+    <div class="text-center">
+      <div class="w-10 h-1 rounded-full mx-auto mb-4" style="background:currentColor;opacity:.18"></div>
+      <div class="text-[10px] tracking-[0.2em] uppercase text-gold-500 font-medium mb-1">Convert referral credit</div>
+      <div class="text-xs opacity-70 mb-5">Turn credit into an in-store voucher · RM 10 steps</div>
+      <div class="flex items-center justify-center gap-4 mb-3">
+        ${stepBtn(-10,'−',amt<=10)}
+        <div class="min-w-[130px]"><div class="display text-4xl text-white leading-none">RM ${fmtNum(amt)}</div><div class="text-[10px] opacity-55 mt-1">voucher value</div></div>
+        ${stepBtn(10,'+',amt>=max)}
+      </div>
+      <div class="flex items-center justify-center flex-wrap gap-2 mb-5">
+        ${[10,50,100].filter(v=>v<=max).map(v=>chip(v,'RM '+v)).join('')}${chip(max,'Max RM '+fmtNum(max))}
+      </div>
+      <div class="rounded-xl p-4 mb-4 text-left" style="background:rgba(250,200,5,.08);border:1px solid rgba(250,200,5,.22)">
+        <div class="flex items-center justify-between text-sm"><span class="opacity-70">Credit available</span><span class="font-medium">RM ${fmtNum(max)}</span></div>
+        <div class="flex items-center justify-between text-sm mt-1.5 pt-1.5" style="border-top:1px solid rgba(255,255,255,.08)"><span class="opacity-70">After converting</span><span class="font-medium text-gold-500">RM ${fmtNum(max-amt)}</span></div>
+      </div>
+      <div class="text-[11px] opacity-60 mb-5 flex items-start gap-1.5"><span class="w-3.5 h-3.5 text-gold-500 flex-shrink-0 mt-px">${ICONS.tag||ICONS.gift||''}</span><span>The voucher lands in <b>Rewards</b> as Active (valid 3 months). Voucher-only — no cash value.</span></div>
+      <button type="button" class="btn-gold w-full justify-center !py-3 mb-1" onclick="convertReferralToVoucher(${amt})">Convert · RM ${fmtNum(amt)} voucher</button>
+      <button type="button" class="w-full text-center text-xs py-2.5" style="opacity:.55" onclick="closeSheet()">Not now</button>
+    </div>`;
+}
+// In-place re-render (no re-animation) so the stepper feels instant.
+function reRenderReferralConvert(max){ const b = document.getElementById('portalSheetBody'); if (b) b.innerHTML = referralConvertInner(max); }
+function stepReferralConvert(delta, max){ REF_CONVERT_AMT = Math.min(max, Math.max(10, REF_CONVERT_AMT + delta)); reRenderReferralConvert(max); }
+function setReferralConvert(v, max){ REF_CONVERT_AMT = Math.min(max, Math.max(10, v)); reRenderReferralConvert(max); }
+function convertReferralToVoucher(amt){
+  const me = GF_DATA.me;
+  const avail = referralCreditMax();
+  if (amt < 10 || amt % 10 !== 0 || amt > avail){ toast('Choose an amount in RM 10 steps within your credit', 'warn'); return; }
+  me.referralConverted = (me.referralConverted || 0) + amt;
+  const seq = (GF_DATA._refSeq = (GF_DATA._refSeq || 0) + 1);
+  const exp = new Date(PORTAL_TODAY + 'T00:00:00'); exp.setMonth(exp.getMonth() + 3);   // referral vouchers valid 3 months
+  const expISO = exp.toISOString().slice(0, 10);
+  const v = {
+    id: 'V-REF-' + String(1000 + seq),
+    title: 'RM ' + amt + ' OFF · Referral reward',
+    subtitle: 'Converted from referral credit',
+    tier: 'All Tiers', expires: fmtDMY(expISO), claimedOn: fmtDMY(PORTAL_TODAY),
+    code: 'REF' + amt + '-' + String(1000 + seq),
+    status: 'active', memberId: me.id,
+    terms: 'Converted from referral credit. Valid 3 months from issue. Cannot be used to offset the workmanship fee (upah). One voucher per transaction; unused balance forfeited. Non-transferable, no cash value. Goldfinch Group Berhad reserves the right to amend the terms and conditions without prior notice.'
+  };
+  GF_DATA.vouchers.unshift(v);
+  closeSheet();
+  toast('RM ' + amt + ' referral voucher created · now Active in Rewards', 'success');
+  REWARDS_TAB = 'active';
+  location.hash = '#rewards';
+}
+
 /* §8.3 — detect the platform so the right wallet button leads. UA detection
    fails often enough that the other must always remain reachable. */
 function walletPlatform() {
@@ -1519,6 +1589,11 @@ function renderReferral() {
                  pending: recs.filter(r=>r.status==='qualified').reduce((s,r)=>s+(r.reward||0),0) }; })();
   const mine = (GF_DATA.referrals || []).filter(r => r.referrerId === me.id);
   const qualified = mine.filter(r => r.status !== 'pending').length;
+  // Referral credit is a POOL the member converts into vouchers (in RM 10 steps). available =
+  // lifetime earned minus what's already been converted. It is voucher-only — never cash.
+  const refConverted = me.referralConverted || 0;
+  const refAvailable = Math.max(0, totals.earned - refConverted);
+  const refConvertible = Math.floor(refAvailable / 10) * 10;   // only whole RM 10 units convert
   const statusMap = {
     pending:   { label:'Pending join',  cls:'text-slate-300 bg-navy-700' },
     qualified: { label:'Qualified',     cls:'text-warn bg-warn/15' },
@@ -1543,14 +1618,17 @@ function renderReferral() {
         <div class="relative z-10">
           <div class="flex items-end justify-between">
             <div>
-              <div class="text-[10px] tracking-[0.18em] text-gold-500 uppercase font-medium">Voucher credit earned</div>
-              <div class="display text-5xl text-white mt-1.5">RM ${fmtNum(totals.earned)}</div>
-              <div class="text-xs text-slate-300 mt-2">RM ${fmtNum(totals.pending)} pending · ${qualified} of ${mine.length} friends qualified</div>
+              <div class="text-[10px] tracking-[0.18em] text-gold-500 uppercase font-medium">Referral credit available</div>
+              <div class="display text-5xl text-white mt-1.5">RM ${fmtNum(refAvailable)}</div>
+              <div class="text-xs text-slate-300 mt-2">RM ${fmtNum(totals.pending)} pending · ${qualified} of ${mine.length} friends qualified${refConverted ? ` · RM ${fmtNum(refConverted)} converted` : ''}</div>
             </div>
             <span class="text-[9px] tracking-wider uppercase text-gold-500/90 border border-gold-500/40 rounded-full px-2 py-1 flex-shrink-0">Voucher only · no cash</span>
           </div>
           ${totals.awaitingApproval ? `<div class="mt-3 pt-3 border-t border-white/10 text-[11px] text-slate-300 flex items-center gap-1.5"><span class="w-3.5 h-3.5 text-gold-500">${ICONS.clock||''}</span>RM ${fmtNum(totals.awaitingApproval)} awaiting HQ approval · ${(GF_DATA.referralProgram||{}).approvalDaysText||'3–5 working days'}</div>` : ''}
-          <div class="mt-3 pt-3 border-t border-white/10 text-[11px] text-slate-400 leading-relaxed">Referral rewards are issued as in-store vouchers only (valid 3 months) — they can't be exchanged for cash. Rewards up to RM ${(GF_DATA.referralProgram||{}).autoApproveLimit||200} credit instantly; larger ones need a quick HQ approval.</div>
+          <button type="button" onclick="openReferralConvert()" ${refConvertible < 10 ? 'disabled' : ''} class="mt-4 w-full justify-center btn-gold !py-3 ${refConvertible < 10 ? 'opacity-40 cursor-not-allowed' : ''}">
+            ${ICONS.tag||ICONS.gift} Convert to voucher
+          </button>
+          <div class="mt-2.5 text-[11px] text-slate-400 leading-relaxed">Convert your credit into a voucher in RM 10 steps — it lands in <strong class="text-slate-200 font-medium">Rewards</strong> ready to use in-store. Referral credit is voucher-only (valid 3 months) and can't be exchanged for cash.</div>
         </div>
       </div>
 
@@ -1570,8 +1648,8 @@ function renderReferral() {
         ${[
           ['share','Share your code','Send your code to friends & family.'],
           ['users','They join & buy','Your friend signs up and makes their first qualifying purchase.'],
-          ['gift','You earn a voucher','Earn RM 2 per gram they buy — credited to your Rewards as a voucher (valid 3 months), never cash. No limit.'],
-          ['tag','Redeem in-store','Open Rewards, tap your referral voucher, and show its QR to the cashier on your next purchase. One voucher per transaction.']
+          ['gift','You earn credit','Earn RM 2 per gram they buy — added to your referral credit (voucher-only, never cash). No limit.'],
+          ['tag','Convert & redeem','Convert your credit into a voucher in RM 10 steps — it appears in Rewards. Show its QR to the cashier on your next purchase.']
         ].map(([ic,t,d],i,arr) => `
           <div class="flex items-start gap-3 ${i<arr.length-1?'pb-3 mb-3 border-b border-navy-600':''}">
             <div class="w-8 h-8 rounded-lg bg-gold-500/15 text-gold-500 flex items-center justify-center flex-shrink-0"><span class="w-4 h-4">${ICONS[ic]||ICONS.check}</span></div>

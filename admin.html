@@ -2783,7 +2783,7 @@ function duplicateVoucher(id) {
 // Edit automated-trigger message (EN + BM)
 function openTriggerEdit(id) {
   const map = {
-    'TG-01': {name:'Birthday bonus',          en:'Selamat Hari Lahir, {{customer_name}}! 🎂\n\nEnjoy 200 bonus points this month — our little gift for your special day.', bm:'Selamat Hari Lahir, {{customer_name}}! 🎂\n\nNikmati 200 mata ganjaran bulan ini — hadiah kecil kami untuk hari istimewa anda.'},
+    'TG-01': {name:'Birthday reward',          en:'Selamat Hari Lahir, {{customer_name}}! 🎂\n\nEnjoy RM 150 in birthday vouchers this month (3 × RM 50) — our gift for your special day.', bm:'Selamat Hari Lahir, {{customer_name}}! 🎂\n\nNikmati RM 150 dalam baucar hari lahir bulan ini (3 × RM 50) — hadiah kami untuk hari istimewa anda.'},
     'TG-02': {name:'Win-back · tier maintenance', en:"We miss you, {{customer_name}} 💛\n\nYour {{tier}} status is up for renewal. Here's a RM {{voucher_value}} win-back voucher — make a qualifying purchase to keep your tier. Valid 6 months · Code {{voucher_code}}", bm:'Kami merindui anda, {{customer_name}} 💛\n\nStatus {{tier}} anda akan tamat tempoh. Ini baucar aluan kembali RM {{voucher_value}} — buat pembelian yang layak untuk mengekalkan tier. Sah 6 bulan · Kod {{voucher_code}}'},
     'TG-03': {name:'Installment due reminder',en:'Reminder 🔔\n\nYour installment of RM {{amount}} for {{item}} is due on {{due_date}}.', bm:'Peringatan 🔔\n\nAnsuran RM {{amount}} untuk {{item}} anda akan tiba pada {{due_date}}.'}
   };
@@ -3078,7 +3078,7 @@ function confirmVoidRefund(memberId, invoice){
 // --- WhatsApp composer ---
 function openWhatsApp(id) {
   const m = GF_DATA.members.find(x => x.id === id) || GF_DATA.members[0];
-  const quick = ['Your installment is due soon','Your birthday bonus is ready','A new collection just arrived','Thank you for your purchase'];
+  const quick = ['Your installment is due soon','Your birthday vouchers are ready','A new collection just arrived','Thank you for your purchase'];
   document.getElementById('planModalBody').innerHTML = `
     ${modalHead('WhatsApp · '+m.phone, 'Message '+m.name.split(' ')[0])}
     <div class="flex flex-wrap gap-1.5 mb-3">${quick.map(q=>`<button type="button" onclick="document.getElementById('waMsg').value='Hi ${m.name.split(' ')[0]}, '+this.textContent.charAt(0).toLowerCase()+this.textContent.slice(1)+'.'" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-cream-100 text-navy-950 hover:bg-cream-200 transition">${q}</button>`).join('')}</div>
@@ -4648,7 +4648,7 @@ function vstatsRangeShort(){ return VSTATS_RANGE === 'custom' ? vstatsDays() + '
 // Expiring Soon — follows the Voucher Stats window: vouchers expiring within N days.
 const EXPIRING_ALL = [
   { title:'VIP Preview',           code:'VIP-WMY-1284', exp:'18 May 2026', issued:412, redeemed:86,  daysLeft:3,  urgency:'red'    },
-  { title:'200 Bonus Points',      code:'AUTO-BDY-MAY', exp:'31 May 2026', issued:412, redeemed:376, daysLeft:16, urgency:'amber'  },
+  { title:'RM 50 OFF · Birthday',   code:'AUTO-BDY-MAY', exp:'31 May 2026', issued:412, redeemed:376, daysLeft:16, urgency:'amber'  },
   { title:'RM 50 OFF · CNY',       code:'CNY50-PHC',    exp:'10 Jun 2026', issued:284, redeemed:42,  daysLeft:26, urgency:'amber'  },
   { title:'RM 50 OFF · Aidiladha', code:'RAYA50-HJ',    exp:'15 Jun 2026', issued:218, redeemed:74,  daysLeft:31, urgency:'amber'  },
   { title:'RM 100 OFF · Pesona',   code:'PESONA100',    exp:'30 Jun 2026', issued:482, redeemed:154, daysLeft:46, urgency:'gray'   },
@@ -4683,7 +4683,7 @@ function expiringSoonInner(){
 }
 // Top Performing — label follows the Voucher Stats window.
 const TOP_PERF = [
-  ['200 Bonus Pts · Birthday', 'AUTO-BDY',    91, 'gold'],
+  ['RM 50 OFF · Birthday',     'AUTO-BDY',    91, 'gold'],
   ['RM 100 OFF · Pesona Tiga', 'PESONA100',   32, 'navy'],
   ['RM 50 OFF · Aidiladha',    'RAYA50-HJ',   28, 'navy'],
   ['VIP Preview · Warisan',    'VIP-WMY-1284',21, 'gold']
@@ -4710,12 +4710,12 @@ function voucherRedemptions(){
   if (window._vred) return window._vred;
   const out = [
     {when:'15 May 14:08',member:'Priya Devi',voucher:'RM 50 OFF · CNY',code:'CNY50-PHC',outlet:'Bukit Jambul',value:'RM 50'},
-    {when:'15 May 11:42',member:'Tan Wei Ming',voucher:'200 Bonus Pts',code:'AUTO-BDY',outlet:'Mydin BM',value:'—'},
+    {when:'15 May 11:42',member:'Tan Wei Ming',voucher:'RM 50 OFF · Birthday',code:'AUTO-BDY',outlet:'Mydin BM',value:'RM 50'},
     {when:'14 May 16:30',member:'Siti Aminah',voucher:'RM 100 OFF',code:'PESONA100',outlet:'AEON BiG WM',value:'RM 100'},
     {when:'14 May 10:15',member:'Lim Mei Ling',voucher:'RM 50 OFF · Aidiladha',code:'RAYA50-HJ',outlet:'Mydin Subang',value:'RM 50'},
     {when:'13 May 17:22',member:'Chong Kah Wai',voucher:'VIP Preview',code:'VIP-WMY-1284',outlet:'Mydin BM',value:'RM 120'}
   ];
-  const vs = [['RM 50 OFF · CNY','CNY50-PHC','RM 50'],['200 Bonus Pts','AUTO-BDY','—'],['RM 100 OFF','PESONA100','RM 100'],['RM 50 OFF · Aidiladha','RAYA50-HJ','RM 50'],['VIP Preview','VIP-WMY-1284','RM 120'],['RM 30 OFF · Welcome','WELCOME30','RM 30'],['Hari Raya · RM 200','RAYA200','RM 200'],['Win-back · RM 100','WINBACK100','RM 100']];
+  const vs = [['RM 50 OFF · CNY','CNY50-PHC','RM 50'],['RM 50 OFF · Birthday','AUTO-BDY','RM 50'],['RM 100 OFF','PESONA100','RM 100'],['RM 50 OFF · Aidiladha','RAYA50-HJ','RM 50'],['VIP Preview','VIP-WMY-1284','RM 120'],['RM 30 OFF · Welcome','WELCOME30','RM 30'],['Hari Raya · RM 200','RAYA200','RM 200'],['Win-back · RM 100','WINBACK100','RM 100']];
   const outlets = ['Bukit Jambul','Mydin BM','AEON BiG WM','Mydin Subang','Gurney','KLCC','Midvalley','Queensbay','Ipoh','Melaka','Kuantan'];
   const members = GF_DATA.members || [];
   for (let i = 0; i < 31; i++) {
@@ -4916,7 +4916,7 @@ function loyaltyTriggers() {
   // Contract Item 6 names exactly 3 lifecycle triggers; the others are upsell candidates flagged as CR.
   const f = triggerFireStats();
   const contracted = [
-    { id:'TG-01', name:'Birthday bonus',           when:'On DOB · 09:00 MYT',     action:'Issue 200 pts · WhatsApp', fired:f.birthday,   status:'active',  channel:'WhatsApp' },
+    { id:'TG-01', name:'Birthday reward',          when:'On DOB · 09:00 MYT',     action:'Issue RM 150 vouchers · WhatsApp', fired:f.birthday,   status:'active',  channel:'WhatsApp' },
     { id:'TG-02', name:'Win-back · tier maintenance', when:'60 & 30 days before tier expiry', action:'Win-back voucher RM 25 / 50 / 100 by tier · valid 6 months · WhatsApp',  fired:f.winback,   status:'active',  channel:'WhatsApp + SMS' },
     { id:'TG-03', name:'Installment due reminder', when:'3 days before due',      action:'WhatsApp → SMS fallback · all providers',   fired:f.installRem,  status:'active',  channel:'WhatsApp + SMS' }
   ];
@@ -4967,7 +4967,7 @@ function openTriggerModal(triggerId) {
   // (same source as the list) so the modal never disagrees with the "Fired · 30d" column.
   const f = triggerFireStats();
   const trigs = {
-    'TG-01': {name:'Birthday bonus',          when:'On DOB · 09:00 MYT',       audience:'All members (DOB month = current)',          message:'Selamat Hari Lahir, {{customer_name}}! 🎂\n\nEnjoy 200 bonus points this month — your loyalty deserves to shine. ✨\n\nSee your points in the Goldfinch Member Portal.', messageBM:'Selamat Hari Lahir, {{customer_name}}! 🎂\n\nNikmati 200 mata ganjaran bulan ini — kesetiaan anda amat dihargai. ✨\n\nLihat mata anda di Portal Ahli Goldfinch.', fired:f.birthday},
+    'TG-01': {name:'Birthday reward',          when:'On DOB · 09:00 MYT',       audience:'All members (DOB month = current)',          message:'Selamat Hari Lahir, {{customer_name}}! 🎂\n\nEnjoy RM 150 in birthday vouchers this month (3 × RM 50) — your loyalty deserves to shine. ✨\n\nFind them in your Goldfinch Member Portal wallet.', messageBM:'Selamat Hari Lahir, {{customer_name}}! 🎂\n\nNikmati RM 150 dalam baucar hari lahir bulan ini (3 × RM 50) — kesetiaan anda amat dihargai. ✨\n\nTemui baucar anda dalam dompet Portal Ahli Goldfinch.', fired:f.birthday},
     'TG-02': {name:'Win-back · tier maintenance', when:'60 & 30 days before tier expiry', audience:`At-risk cohort · ${fmtNum(f.atRisk)} right now`,           message:'We miss you, {{customer_name}} 💛\n\nYour {{tier}} status is up for renewal. Here\'s a RM {{voucher_value}} win-back voucher to welcome you back — make a qualifying purchase to keep your tier.\n\nValid for 6 months · Code {{voucher_code}}', messageBM:'Kami merindui anda, {{customer_name}} 💛\n\nStatus {{tier}} anda akan tamat tempoh. Ini baucar aluan kembali RM {{voucher_value}} — buat pembelian yang layak untuk mengekalkan tier anda.\n\nSah selama 6 bulan · Kod {{voucher_code}}', fired:f.winback},
     'TG-03': {name:'Installment due reminder',when:'3 days before due',        audience:`Active installment plans · ${fmtNum(f.installRem)}`,           message:'Reminder 🔔\n\nYour installment of RM {{amount}} for {{item}} is due on {{due_date}}.\n\nTap below to view your plan.\n\n→ View Plan', messageBM:'Peringatan 🔔\n\nAnsuran RM {{amount}} untuk {{item}} anda akan tiba pada {{due_date}}.\n\nTekan di bawah untuk melihat pelan anda.\n\n→ Lihat Pelan', fired:f.installRem}
   };
@@ -6467,7 +6467,7 @@ function settingsLoyaltyConfig() {
       <div class="grid md:grid-cols-2 gap-3">
         ${[
           ['Welcome · new member',    'RM 30 off · valid 6 months', '✓'],
-          ['Birthday bonus · all tiers', '200 bonus points · on DOB', '✓'],
+          ['Birthday reward · all tiers', 'RM 150 in vouchers (3 × RM 50) · on DOB', '✓'],
           ['Win-back · Bronze / Silver / Gold', 'RM 25 / 50 / 100 · valid 6 months', '✓'],
           ['Referral reward',         'RM 2 / g · valid 3 months', '✓']
         ].map(([n,d,on]) => `

@@ -162,9 +162,11 @@ const GF_DATA = {
   // `minSpend` = single-receipt minimum; `states`/`outlets` scope where it can be redeemed
   // (empty/absent = redeemable network-wide). Canonical T&C live in VOUCHER_TERMS (below).
   vouchers: [
-    { id: 'V-WEL-0030', title: 'RM 30 OFF · Welcome',  value: 30, minSpend: 200, subtitle: 'First-time member sign-up gift',    tier: 'All Tiers',    expires: '6 months from join', code: 'WELCOME30',  status: 'active',   firstTime: true, terms: 'Minimum spend RM 200 in a single receipt. Valid 6 months from join. Cannot be used to offset the workmanship fee (upah). One per member. Single transaction; unused balance forfeited. Non-transferable, no cash value. Goldfinch Group Berhad reserves the right to amend the terms and conditions without prior notice.' },
+    { id: 'V-WEL-0030', title: 'RM 30 OFF · Welcome',  value: 30, minSpend: 300, subtitle: 'First-time member sign-up gift',    tier: 'All Tiers',    expires: '6 months from join', code: 'WELCOME30',  status: 'active',   firstTime: true, terms: 'Minimum spend RM 300 in a single receipt. Valid 6 months from join. Cannot be used to offset the workmanship fee (upah). One per member. Single transaction; unused balance forfeited. Non-transferable, no cash value. Goldfinch Group Berhad reserves the right to amend the terms and conditions without prior notice.' },
     { id: 'V-WMY-1284', title: 'RM 100 OFF',          value: 100, subtitle: 'Pesona Tiga Collection',           tier: 'Silver+',      expires: '30 Jun 2026', code: 'PESONA100',     status: 'active',   memberId: 'GF-2026-0048291' },
-    { id: 'V-BDY-0428', title: '200 Bonus Points',    subtitle: 'Birthday Special',                 tier: 'Birthday',     expires: '31 May 2026', code: 'AUTO-BDY-MAY',  status: 'active',   autoApply: true, memberId: 'GF-2026-0048291' },
+    { id: 'V-BDY-0428a', title: 'RM 50 OFF · Birthday', value: 50, subtitle: 'Birthday reward · 1 of 3 (RM 150 total)', tier: 'Birthday', expires: '31 May 2026', code: 'AUTO-BDY-MAY-1', status: 'active', memberId: 'GF-2026-0048291', terms: 'Part of your RM 150 birthday reward (3 × RM 50 vouchers). Auto-issued on your birthday. Valid to 31 May 2026. Cannot be used to offset the workmanship fee (upah). One voucher per transaction; unused balance forfeited. Non-transferable, no cash value. Goldfinch Group Berhad reserves the right to amend the terms and conditions without prior notice.' },
+    { id: 'V-BDY-0428b', title: 'RM 50 OFF · Birthday', value: 50, subtitle: 'Birthday reward · 2 of 3 (RM 150 total)', tier: 'Birthday', expires: '31 May 2026', code: 'AUTO-BDY-MAY-2', status: 'active', memberId: 'GF-2026-0048291', terms: 'Part of your RM 150 birthday reward (3 × RM 50 vouchers). Auto-issued on your birthday. Valid to 31 May 2026. Cannot be used to offset the workmanship fee (upah). One voucher per transaction; unused balance forfeited. Non-transferable, no cash value. Goldfinch Group Berhad reserves the right to amend the terms and conditions without prior notice.' },
+    { id: 'V-BDY-0428c', title: 'RM 50 OFF · Birthday', value: 50, subtitle: 'Birthday reward · 3 of 3 (RM 150 total)', tier: 'Birthday', expires: '31 May 2026', code: 'AUTO-BDY-MAY-3', status: 'active', memberId: 'GF-2026-0048291', terms: 'Part of your RM 150 birthday reward (3 × RM 50 vouchers). Auto-issued on your birthday. Valid to 31 May 2026. Cannot be used to offset the workmanship fee (upah). One voucher per transaction; unused balance forfeited. Non-transferable, no cash value. Goldfinch Group Berhad reserves the right to amend the terms and conditions without prior notice.' },
     { id: 'V-MDK-7710', title: 'Early Access',        subtitle: 'Merdeka Charms · 7 days early',    tier: 'Gold',         expires: '—',           code: 'MDK-EARLY',     status: 'locked',   memberId: 'GF-2026-0048291' },
     { id: 'V-VIP-1284', title: 'VIP Preview',         subtitle: 'Warisan Malaya · 18 May',          tier: 'Silver + Gold',expires: '18 May 2026', code: 'VIP-WMY-1284',  status: 'active',   memberId: 'GF-2026-0048291' },
     { id: 'V-CNY-0218', title: 'RM 50 OFF · CNY',     value: 50,  subtitle: 'Chinese New Year promo',           tier: 'All Tiers',    expires: '10 Jun 2026', code: 'CNY50-PHC',     status: 'active' },
@@ -173,7 +175,7 @@ const GF_DATA = {
     { id: 'V-RYA-0815', title: 'RM 50 OFF · Hari Raya', value: 50, subtitle: 'Aidiladha gift purchase',        tier: 'All Tiers',    expires: '15 Jun 2026', code: 'RAYA50-HJ',     status: 'active',  outlets: ['MBM','ABG'] },
     { id: 'V-USE-2201', title: 'RM 50 OFF · CNY',      value: 50,  subtitle: 'Redeemed on Cincin Emas 916',      tier: 'All Tiers',    expires: '31 Mar 2026', code: 'CNY50-2025',    status: 'used', usedOn: '22 Mar 2026', memberId: 'GF-2026-0048291' },
     { id: 'V-USE-1130', title: 'RM 100 OFF',           value: 100, subtitle: 'Warisan Malaya purchase',          tier: 'Silver + Gold',expires: '30 Nov 2025', code: 'WM100-2025',    status: 'used', usedOn: '14 Nov 2025', memberId: 'GF-2026-0048291' },
-    { id: 'V-USE-0902', title: '200 Bonus Points',     subtitle: 'Birthday gift · redeemed',         tier: 'Birthday',     expires: '30 Apr 2025', code: 'BDY-2025',      status: 'used', usedOn: '28 Apr 2025', memberId: 'GF-2026-0048291' },
+    { id: 'V-USE-0902', title: 'RM 50 OFF · Birthday',  value: 50, subtitle: 'Birthday reward · redeemed',        tier: 'Birthday',     expires: '30 Apr 2025', code: 'BDY-2025',      status: 'used', usedOn: '28 Apr 2025', memberId: 'GF-2026-0048291' },
     { id: 'V-EXP-0714', title: 'RM 30 OFF',            value: 30,  subtitle: 'Merdeka Charms · lapsed',          tier: 'All Tiers',    expires: '31 Aug 2025', code: 'MDK30-2025',    status: 'expired', memberId: 'GF-2026-0048291' }
   ],
   // Canonical voucher redemption T&C (CRM Pending Matters 3.7). One source; every voucher
@@ -189,7 +191,6 @@ const GF_DATA = {
   ],
 
   activity: [
-    { type: 'earn',   label: 'Birthday bonus',              date: '28 Apr 2026',  points: 200,  meta: '' },
     { type: 'earn',   label: 'Purchase reward',             date: '14 Apr 2026',  points: 1250, meta: 'Mydin Bukit Mertajam' },
     { type: 'redeem', label: 'Points redeemed · RM 50 voucher', date: '22 Mar 2026',  points: -5000, meta: 'RM 50 OFF · CNY' },
     { type: 'earn',   label: 'Purchase reward',             date: '08 Feb 2026',  points: 920,  meta: 'AEON BiG Wangsa Maju' }
@@ -358,7 +359,7 @@ const GF_DATA = {
   interactions: {
     'GF-2026-0048291': [
       { when: '08 May, 09:15', channel: 'WhatsApp',  staff: 'Auto',          type: 'campaign', note: 'Mother\'s Day promo · message delivered + read.' },
-      { when: '28 Apr, 10:00', channel: 'WhatsApp',  staff: 'Auto',          type: 'system',   note: 'Birthday bonus · 200 pts issued.' },
+      { when: '28 Apr, 10:00', channel: 'WhatsApp',  staff: 'Auto',          type: 'system',   note: 'Birthday reward · RM 150 in vouchers issued (3 × RM 50).' },
       { when: '14 Apr, 11:28', channel: 'in-store',  staff: 'Hafiz Rahman',  type: 'purchase', note: 'Loket Pesona Tiga · RM 1,250 · paid CC.' },
       { when: '22 Mar, 13:18', channel: 'in-store',  staff: 'Hafiz Rahman',  type: 'redeem',   note: 'Voucher CNY50-2025 redeemed · RM 50 off.' }
     ],
@@ -385,7 +386,7 @@ const GF_DATA = {
     { name: 'Purchase · 916 Gold',      basis: 'RM 5 spent',         points: 1,   note: 'RM 1,000 purchase = 200 points' },
     { name: 'Purchase · Others',        basis: 'RM 2 spent',         points: 1,   note: '875 / 750 etc · RM 1,000 = 500 points' },
     { name: 'Welcome reward',           basis: 'on sign-up',         points: 1000,note: '+ RM 30 voucher · valid 6 months' },
-    { name: 'Birthday bonus',           basis: 'one-time / year',    points: 200, note: 'Auto-issued on DOB · contracted trigger' },
+    { name: 'Birthday reward',          basis: 'one-time / year',    points: '—', note: '3 × RM 50 vouchers (RM 150) · auto-issued on DOB' },
     { name: 'Successful referral',      basis: 'RM 2 / g referred',  points: '—', note: 'No cap · paid after friend’s first qualifying purchase · voucher valid 3 months' }
   ],
 
@@ -401,9 +402,9 @@ const GF_DATA = {
     { id:'welcome', name:'Membership Welcome', icon:'sparkles', category:'Lifecycle', sid:'HX3c4d5e6f…',
       body:'Welcome to Goldfinch Jewelry, {{1}}!\nYour membership has been activated.\nMembership tier: {{2}}\nPoints balance: 0\nYou earn 1 point for every RM1 spent. Accumulate {{3}} points to reach {{4}} tier.\nYour digital membership card: {{5}}',
       vars:[{n:1,label:'Customer name',sample:'Wei Ming'},{n:2,label:'Tier',sample:'Entry'},{n:3,label:'Points to next',sample:'1,000'},{n:4,label:'Next tier',sample:'Bronze'},{n:5,label:'Card link',sample:'gold.fin/card/48291'}] },
-    { id:'birthday', name:'Birthday Bonus', icon:'cake', category:'Lifecycle', sid:'HX4d5e6f7g…',
-      body:"Happy Birthday, {{1}}! 🎂\nGoldfinch Jewelry is celebrating with you — enjoy {{2}} bonus points this month, our little gift for your special day.\nSee your points anytime in the Goldfinch Member Portal.",
-      vars:[{n:1,label:'Customer name',sample:'Wei Ming'},{n:2,label:'Bonus points',sample:'200'}] },
+    { id:'birthday', name:'Birthday Reward', icon:'cake', category:'Lifecycle', sid:'HX4d5e6f7g…',
+      body:"Happy Birthday, {{1}}! 🎂\nGoldfinch Jewelry is celebrating with you — enjoy {{2}} in birthday vouchers this month (3 × RM 50), our gift for your special day.\nFind them in your Goldfinch Member Portal wallet.",
+      vars:[{n:1,label:'Customer name',sample:'Wei Ming'},{n:2,label:'Voucher value',sample:'RM 150'}] },
     { id:'tier-upgrade', name:'Tier Upgrade', icon:'star', category:'Lifecycle', sid:'HX5e6f7g8h…',
       body:"Congratulations {{1}}!\nYou've been upgraded to {{2}} tier at Goldfinch Jewelry!\nYour new benefits:\n• Exclusive {{2}} member promotions & early access\n• {{3}} birthday & tier rewards\nYour current points balance: {{4}}\nThank you for your loyalty.",
       vars:[{n:1,label:'Customer name',sample:'Wei Ming'},{n:2,label:'New tier',sample:'Gold'},{n:3,label:'Perk',sample:'Premium'},{n:4,label:'Points balance',sample:'12,480'}] },

@@ -120,6 +120,7 @@
     'Qualifies': 'Layak', 'Premium': 'Premium', 'Seasonal': 'Bermusim', 'Early access': 'Akses awal',
     'Early Access': 'Akses Awal', 'VIP events': 'Acara VIP', 'Welcome': 'Selamat Datang',
     'Welcome reward': 'Ganjaran Selamat Datang', 'Birthday': 'Hari Lahir', 'Birthday bonus': 'Bonus Hari Lahir',
+    'Birthday reward': 'Ganjaran Hari Lahir', 'Birthday reward · redeemed': 'Ganjaran Hari Lahir · ditebus',
     'Birthday gift': 'Hadiah Hari Lahir', 'Successful referral': 'Rujukan berjaya', 'on sign-up': 'semasa pendaftaran',
     'from date of issue': 'dari tarikh terbit', 'one-time / year': 'sekali / tahun', 'no limit': 'tiada had',
     'per referral · no limit': 'setiap rujukan · tiada had', 'Flat by weight': 'Tetap mengikut berat',
@@ -169,6 +170,28 @@
     'voucher only · no cash': 'baucar sahaja · tiada tunai',
     'Reference only — programme rules are configured by Goldfinch HQ. Referral rewards are voucher-only and cannot be exchanged for cash. Goldfinch Group Berhad reserves the right to amend the terms and conditions without prior notice.': 'Rujukan sahaja — peraturan program ditetapkan oleh HQ Goldfinch. Ganjaran rujukan adalah baucar sahaja dan tidak boleh ditukar dengan tunai. Goldfinch Group Berhad berhak meminda terma dan syarat tanpa notis terlebih dahulu.',
 
+    /* ---- search placeholders / titles / aria-labels / helper text ---- */
+    'Key in a new sale': 'Kunci masuk jualan baharu', 'Open invoice': 'Buka invois',
+    'Rows per page': 'Baris setiap halaman', 'Filter purchases by year': 'Tapis pembelian mengikut tahun',
+    'Signing you in…': 'Sedang log masuk…', 'View rate card': 'Lihat kad kadar', 'Design line': 'Baris reka bentuk',
+    'Start typing — members, invoices, plans, design codes, outlets, vouchers, referrals.': 'Mula menaip — ahli, invois, pelan, kod reka bentuk, cawangan, baucar, rujukan.',
+    'Scan card, or type phone / IC / member ID…': 'Imbas kad, atau taip telefon / IC / ID ahli…',
+    "Scan the voucher QR from the member's phone": 'Imbas QR baucar dari telefon ahli',
+    'Search customer, plan ID, invoice, item, or member ID…': 'Cari pelanggan, ID pelan, invois, item, atau ID ahli…',
+    'Search material…': 'Cari bahan…', 'Search outlet…': 'Cari cawangan…',
+    'Search name, phone, member ID, or IC…': 'Cari nama, telefon, ID ahli, atau IC…',
+    'Search referrer or referee…': 'Cari perujuk atau dirujuk…',
+    'Search this outlet’s invoices…': 'Cari invois cawangan ini…',
+    'Search this outlet’s members…': 'Cari ahli cawangan ini…',
+    'Search this outlet’s plans…': 'Cari pelan cawangan ini…',
+    'Every invoice rung up at this outlet — open any one for the full breakdown.': 'Setiap invois yang direkod di cawangan ini — buka mana-mana untuk perincian penuh.',
+    'Higher-purity gold earns fewer points per RM (higher unit value). Same for every tier.': 'Emas lebih tulen memperoleh mata lebih sedikit setiap RM (nilai seunit lebih tinggi). Sama untuk setiap peringkat.',
+    'Members earn a gold-weight reward for every friend they bring in — no cap.': 'Ahli memperoleh ganjaran ikut berat emas bagi setiap rakan yang dibawa masuk — tiada had.',
+    'Points calculated on the total bill including workmanship (upah).': 'Mata dikira atas jumlah bil termasuk upah.',
+    'Points earned by gold grade on the total bill including workmanship — same rate for every tier.': 'Mata diperoleh mengikut gred emas atas jumlah bil termasuk upah — kadar sama untuk setiap peringkat.',
+    'Estimated from plan term and start date. Goldfinch is paid in full at point of sale and does not receive repayment data from the provider.': 'Dianggarkan daripada tempoh pelan dan tarikh mula. Goldfinch dibayar penuh pada masa jualan dan tidak menerima data bayaran balik daripada pembekal.',
+    'Estimated from plan term and start date. Goldfinch is paid in full at point of sale; it does not receive repayment data from the provider.': 'Dianggarkan daripada tempoh pelan dan tarikh mula. Goldfinch dibayar penuh pada masa jualan; ia tidak menerima data bayaran balik daripada pembekal.',
+
     /* ---- reports / atome / BNPL ---- */
     'Adoption': 'Penggunaan', 'Avg purchase': 'Purata Pembelian', 'Combined': 'Gabungan', 'Custom': 'Tersuai',
     'Elapsed': 'Berlalu', 'Final month': 'Bulan akhir', 'New Plans': 'Pelan Baharu', 'Next scheduled': 'Dijadualkan seterusnya',
@@ -214,6 +237,7 @@
     if (!t) return t;
     t = t.replace(/Welcome/g, 'Selamat Datang');
     t = t.replace(/Win-back/g, 'Tarik Semula');
+    t = t.replace(/Birthday/g, 'Hari Lahir');
     t = t.replace(/([\d,]+) months from join/g, '$1 bulan dari tarikh sertai');
     t = t.replace(/\bexp\b/g, 'luput');
     return t;
@@ -325,6 +349,26 @@
     [/^▲ ([\d.,]+) this week$/, '▲ $1 minggu ini'],
     [/^([\d.,]+) months$/, '$1 bulan'],
 
+    /* birthday reward (RM 150 in vouchers) composites */
+    [/^Birthday reward · (\d+) of (\d+) \(RM ([\d,]+) total\)$/, 'Ganjaran Hari Lahir · $1 daripada $2 (RM $3 jumlah)'],
+    [/^([\d,]+) × RM ([\d,]+) vouchers \(RM ([\d,]+)\) · auto-issued on DOB$/, '$1 × baucar RM $2 (RM $3) · terbit auto pada Hari Lahir'],
+    [/^Birthday reward · RM ([\d,]+) in vouchers issued \((\d+) × RM ([\d,]+)\)\.$/, 'Ganjaran Hari Lahir · RM $1 dalam baucar diterbitkan ($2 × RM $3).'],
+    [/^RM ([\d,]+) in vouchers \((\d+) × RM ([\d,]+)\) · on DOB$/, 'RM $1 dalam baucar ($2 × RM $3) · pada Hari Lahir'],
+
+    /* New-Sale item-row aria-labels + plan month + tier-helper composites */
+    [/^Category · item (\d+)$/, 'Kategori · item $1'],
+    [/^Grade · item (\d+)$/, 'Gred · item $1'],
+    [/^Grams · item (\d+)$/, 'Gram · item $1'],
+    [/^Gold value \(RM\) · item (\d+)$/, 'Nilai emas (RM) · item $1'],
+    [/^Other charges \(RM\) · item (\d+)$/, 'Caj lain (RM) · item $1'],
+    [/^Workmanship \/ upah \(RM\) · item (\d+)$/, 'Upah (RM) · item $1'],
+    [/^Design line · item (\d+)$/, 'Baris reka bentuk · item $1'],
+    [/^Month (\d+)$/, 'Bulan $1'],
+    [/^Points are earned by gold grade \(([\d.]+) \/ ([\d.]+) \/ others\) at the same rate for every tier\. Tiers differ by perks and are maintained by a minimum (\d+)-month spend\.$/,
+     'Mata diperoleh mengikut gred emas ($1 / $2 / lain-lain) pada kadar yang sama untuk setiap peringkat. Peringkat berbeza mengikut faedah dan dikekalkan dengan perbelanjaan minimum $3 bulan.'],
+    [/^No cap · paid after friend’s first qualifying purchase · voucher valid (\d+) months$/,
+     'Tiada had · dibayar selepas pembelian layak pertama rakan · baucar sah $1 bulan'],
+
     /* referral programme composites (voucher-only / approval / redeem) */
     [/^≤ RM ([\d,]+) instant$/, '≤ RM $1 segera'],
     [/^> RM ([\d,]+) → HQ approval \((.+) working days\)$/, '> RM $1 → kelulusan HQ ($2 hari bekerja)'],
@@ -390,26 +434,65 @@
   G.GF_MP = MP;
   G.gfSetLang = function (l) { G.GF_LANG = l; try { localStorage.setItem('gf_lang', l); } catch (e) {} };
 
+  // Reversibility: the FIRST time we translate a node we stash its English original, keyed by the
+  // node itself. Switching back to English restores it — so a static element (topbar avatar menu,
+  // etc.) that was localised to BM doesn't get stuck in Malay after the cashier picks English again.
+  var hasWM = (typeof WeakMap !== 'undefined');
+  var ORIG = hasWM ? new WeakMap() : null;        // text node  -> original English nodeValue
+  var ORIG_ATTR = hasWM ? new WeakMap() : null;   // element    -> { attrName: original English value }
+  var didTranslate = false;                        // becomes true once anything was localised to BM
+
   G.localizeDOM = function (root) {
-    if (!root || G.GF_LANG !== 'ms' || typeof document === 'undefined') return;
+    if (!root || typeof document === 'undefined') return;
+    var ms = (G.GF_LANG === 'ms');
+    // English + nothing was ever translated ⇒ nothing to restore ⇒ skip the walk entirely (HQ path).
+    if (!ms && !didTranslate) return;
     try {
       var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
       var node, nodes = [];
       while ((node = walker.nextNode())) nodes.push(node);
       for (var i = 0; i < nodes.length; i++) {
-        var raw = nodes[i].nodeValue, key = raw.trim();
+        var n = nodes[i];
+        // English baseline = the stored original if we've translated this node before, else current.
+        var baseline = (ORIG && ORIG.has(n)) ? ORIG.get(n) : n.nodeValue;
+        var key = baseline.trim();
         if (!key) continue;
-        var out = msResolve(key);
-        if (out !== key) nodes[i].nodeValue = raw.replace(key, function () { return out; });
+        if (ms) {
+          var out = msResolve(key);
+          if (out !== key) {
+            // Keep the DATABASE value English: a translated <option> with no explicit value would
+            // make select.value return the Malay text. Pin an English value once so the form / filter
+            // still reads "Rings", "Cash", etc. while the shown word is Malay.
+            var po = n.parentNode;
+            if (po && po.tagName === 'OPTION' && !po.hasAttribute('value')) po.setAttribute('value', key);
+            if (ORIG && !ORIG.has(n)) ORIG.set(n, n.nodeValue);   // stash English once
+            var target = baseline.replace(key, function () { return out; });
+            if (n.nodeValue !== target) { n.nodeValue = target; didTranslate = true; }
+          }
+        } else if (ORIG && ORIG.has(n)) {
+          var orig = ORIG.get(n);                                  // restore English
+          if (n.nodeValue !== orig) n.nodeValue = orig;
+        }
       }
       var attrs = ['placeholder', 'title', 'aria-label'];
       for (var a = 0; a < attrs.length; a++) {
         var els = root.querySelectorAll('[' + attrs[a] + ']');
         for (var j = 0; j < els.length; j++) {
-          var v = els[j].getAttribute(attrs[a]);
-          if (!v) continue;
-          var vk = v.trim(), vout = msResolve(vk);
-          if (vout !== vk) els[j].setAttribute(attrs[a], vout);
+          var el = els[j], an = attrs[a];
+          var store = ORIG_ATTR && ORIG_ATTR.get(el);
+          var base = (store && store.hasOwnProperty(an)) ? store[an] : el.getAttribute(an);
+          if (!base) continue;
+          var bk = base.trim();
+          if (ms) {
+            var vout = msResolve(bk);
+            if (vout !== bk) {
+              if (ORIG_ATTR) { if (!store) { store = {}; ORIG_ATTR.set(el, store); } if (!store.hasOwnProperty(an)) store[an] = el.getAttribute(an); }
+              el.setAttribute(an, base.replace(bk, function () { return vout; }));
+              didTranslate = true;
+            }
+          } else if (store && store.hasOwnProperty(an)) {
+            if (el.getAttribute(an) !== store[an]) el.setAttribute(an, store[an]);
+          }
         }
       }
     } catch (e) {}
