@@ -474,6 +474,46 @@ function refreshPoints() {
   route();
 }
 
+/* Points ledger — a member-specific feed: purchase rewards derived from the member's own ledger
+   history (earned by gold grade) + explicit events (bonuses, redemptions). Newest first. */
+function memberPointsFeed() {
+  const me = GF_DATA.me;
+  const rateFor = g => g === '999.9' ? 10 : g === '916' ? 5 : 2;
+  const purchases = ((GF_DATA.purchaseHistory && GF_DATA.purchaseHistory[me.id]) || []).map(p => ({
+    type: 'earn', label: 'Purchase reward',
+    points: Math.floor((p.amount || 0) / rateFor(p.grade)),
+    date: p.date, meta: `${(p.item || '').split(' +')[0]} · ${p.outlet || ''}`, invoice: p.invoice
+  })).filter(x => x.points > 0);
+  const events = (GF_DATA.activity || []).filter(a => a.label !== 'Purchase reward'); // bonuses + redemptions
+  const D = s => { const d = new Date(s); return isNaN(d.getTime()) ? 0 : d.getTime(); };
+  return [...purchases, ...events].sort((a, b) => D(b.date) - D(a.date));
+}
+function renderPointsHistory() {
+  const feed = memberPointsFeed();
+  const earned = feed.filter(x => x.points > 0).reduce((s, x) => s + x.points, 0);
+  const spent  = feed.filter(x => x.points < 0).reduce((s, x) => s + Math.abs(x.points), 0);
+  return `
+    ${memberSubHeader('Points activity', 'Account')}
+    <section class="px-5 py-4">
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <div class="rounded-2xl bg-navy-800 border border-navy-600 p-4"><div class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Earned</div><div class="display text-2xl text-gold-500 mt-1 leading-none">+${fmtNum(earned)}</div><div class="text-[10px] text-slate-400 mt-1">all-time</div></div>
+        <div class="rounded-2xl bg-navy-800 border border-navy-600 p-4"><div class="text-[10px] uppercase tracking-wider text-slate-400 font-medium">Redeemed</div><div class="display text-2xl text-white mt-1 leading-none">−${fmtNum(spent)}</div><div class="text-[10px] text-slate-400 mt-1">spent on rewards</div></div>
+      </div>
+      <div class="rounded-2xl bg-navy-800 border border-navy-600 overflow-hidden">
+        ${feed.length ? feed.map(a => `
+          <div class="flex items-center justify-between gap-3 px-4 py-3.5 border-b border-navy-600 last:border-0">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <span class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${a.points>=0?'bg-gold-500/15 text-gold-500':'bg-white/10 text-slate-300'}"><span class="w-4 h-4">${a.points>=0?(ICONS.coin||ICONS.plus):ICONS.gift}</span></span>
+              <div class="min-w-0"><div class="text-sm font-medium text-white truncate">${a.label}</div><div class="text-[11px] text-slate-400 truncate">${a.date}${a.meta?' · '+a.meta:''}</div></div>
+            </div>
+            <div class="text-sm font-medium font-mono-tight flex-shrink-0 ${a.points>=0?'text-gold-500':'text-slate-300'}">${a.points>=0?'+':'−'}${fmtNum(Math.abs(a.points))}</div>
+          </div>`).join('') : '<div class="px-4 py-10 text-center text-sm text-slate-400">No points activity yet.</div>'}
+      </div>
+      <p class="text-[11px] text-slate-400 mt-3 px-1 leading-relaxed">Purchase rewards are earned by gold grade — <span class="text-slate-200">999.9 at 1 pt / RM 10</span>, <span class="text-slate-200">916 at 1 pt / RM 5</span>, others at 1 pt / RM 2. Redeeming spends redeemable points; your status points and tier stay put.</p>
+    </section>
+  `;
+}
+
 /* ============================================================
    HOME
    ============================================================ */
@@ -622,9 +662,12 @@ RENDERERS.home = () => {
 
     <!-- Recent Activity -->
     <section class="px-5 mt-7">
-      <div class="text-[11px] tracking-[0.2em] text-slate-300 uppercase mb-3 font-medium">Recent Activity</div>
+      <div class="flex items-center justify-between mb-3">
+        <div class="text-[11px] tracking-[0.2em] text-slate-300 uppercase font-medium">Recent Activity</div>
+        <a href="#account/points" class="text-[11px] text-gold-500 font-medium inline-flex items-center gap-1">View all <span class="w-3 h-3">${ICONS.chevR}</span></a>
+      </div>
       <div class="rounded-2xl bg-navy-800 border border-navy-600 divide-y divide-navy-600">
-        ${GF_DATA.activity.slice(0,4).map(a => `
+        ${memberPointsFeed().slice(0,4).map(a => `
           <div class="flex items-center justify-between px-4 py-3.5">
             <div class="flex items-center gap-3 flex-1 min-w-0">
               <span class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${a.points>=0?'bg-pos/15 text-pos':'bg-neg/15 text-neg'}"><span class="w-4 h-4">${a.points>=0?ICONS.plus:ICONS.gift}</span></span>
@@ -1069,6 +1112,7 @@ RENDERERS.wallet = () => {
    ============================================================ */
 RENDERERS.account = (sub) => {
   if (sub === 'tier') return renderTierLadder();
+  if (sub === 'points') return renderPointsHistory();
   if (sub === 'referral') return renderReferral();
   if (sub === 'history') return renderPurchaseHistory();
   if (sub === 'atome') return renderMemberInstallments();
@@ -1269,7 +1313,7 @@ function renderHelp() {
             </details>`).join('')}
         </div>
       </div>
-      <div class="text-center text-[11px] text-slate-500">Goldfinch Jewelry · 1-800-GOLD · support@goldfinch.my</div>
+      <div class="text-center text-[11px] text-slate-500">Goldfinch Jewelry · +604 228 9988 · support@goldfinch.my</div>
     </section>
     <div class="h-8"></div>`;
 }
@@ -1415,6 +1459,7 @@ function renderAccountHome() {
         ['Personal Info',         'Name, phone, email, DOB',          'user',    'account/personal'],
         ['Installment Plans',     (() => { const n = (GF_DATA.atomePlans||[]).filter(p=>p.memberId===me.id).length; return n + ' active plan' + (n===1?'':'s'); })(), 'package', 'account/atome'],
         ['Purchase History',      (GF_DATA.purchaseHistory[me.id]||[]).length + ' purchases',   'receipt', 'account/history'],
+        ['Points Activity',       'Every point earned & redeemed',    'coin',    'account/points'],
         ['Message Preferences',   'WhatsApp · SMS · Email opt-ins',   'bell',    'account/messages'],
         ['Language',              'English · BM available',           'globe',   'account/language'],
         ['Help & Support',        'FAQ, contact Goldfinch',           'chat',    'account/help']

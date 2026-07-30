@@ -170,6 +170,9 @@
             const inp = cfg.mount.querySelector('.gf-dt-search input');
             if (inp) { inp.focus(); try { inp.setSelectionRange(caret, caret); } catch (e) {} }
           }
+          // Re-localise after every table re-render (sort/filter/search/paginate) — otherwise
+          // interacting with a table reverts its chrome to English under BM.
+          if (typeof localizeDOM === 'function') localizeDOM(cfg.mount);
         }
         if (cfg.onRender) cfg.onRender(api);
         return api;
@@ -399,6 +402,9 @@
           ${actions ? `<div class="gf-dialog-actions">${actions}</div>` : ''}
         </div>`;
       document.body.appendChild(backdrop);
+      // Modals live outside #pageContent, so route()'s localiser never reaches them — localise
+      // the dialog here so the cashier's New-Sale / confirm / notification sheets are BM too.
+      if (typeof localizeDOM === 'function') localizeDOM(backdrop);
 
       // Lock page scroll definitively (overflow:hidden still permits programmatic
       // scrollBy). Pin <body> with position:fixed; restore on the last close.

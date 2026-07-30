@@ -720,6 +720,11 @@ const GF_DATA = {
   // Seasonal multiplier by calendar month (0=Jan): CNY, Raya, Merdeka, Deepavali peaks.
   const SEASON = [1.45,1.55,1.20,1.35,1.15,0.95,0.90,1.25,1.10,1.30,1.05,1.15];
   const BNPL_PROVIDERS = ['Atome','Shopee PayLater','GrabPayLater','Boost','Aeon Credit'];
+  // Weighted pool — the 3 primaries carry ~88% of plans; Boost/Aeon are "newly onboarded, ramping"
+  // so they get only a small share (fixes them out-performing a primary after the ledger reconcile).
+  const BNPL_POOL = ['Atome','Atome','Atome','Atome','Atome','Atome','Shopee PayLater','Shopee PayLater',
+    'Shopee PayLater','Shopee PayLater','Shopee PayLater','GrabPayLater','GrabPayLater','GrabPayLater',
+    'GrabPayLater','Boost','Aeon Credit'];
   const VCODES = ['CNY50','RAYA100','WELCOME30','BONUS25','MERDEKA50'];
 
   // Pro-rata, floored, post-voucher accrual (SPEC §2.7) — precomputed onto the txn.
@@ -776,7 +781,7 @@ const GF_DATA = {
     let paymentMethod = payRoll<0.34 ? 'Credit Card' : payRoll<0.60 ? 'Cash' : payRoll<0.74 ? 'Debit Card' : 'BNPL';
     // §4 — gold bars / investment items and big-ticket sales are never on BNPL.
     if (paymentMethod==='BNPL' && (hasBar || grossTotal > 6000)) paymentMethod = 'Credit Card';
-    const bnpl = paymentMethod==='BNPL' ? { provider: pick(BNPL_PROVIDERS), termMonths: pick([3,6,12]), startDate: iso(saleDate) } : null;
+    const bnpl = paymentMethod==='BNPL' ? { provider: pick(BNPL_POOL), termMonths: pick([3,6,12]), startDate: iso(saleDate) } : null;
     const pointsAwarded = isWalkIn ? 0 : txnPointsSeed(lines, voucherValue);   // walk-ins earn nothing
     // entry time: keyed at till (≈same time) or end-of-day / monthly upload batch
     const source = rnd()<0.7 ? 'keyed' : 'upload';
@@ -1085,6 +1090,8 @@ function toast(message, type = 'success') {
     : '<svg width="18" height="18" fill="none" stroke="#F59E0B" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01M5 19h14a2 2 0 001.84-2.75L13.74 4a2 2 0 00-3.48 0L3.16 16.25A2 2 0 005 19z"/></svg>';
   el.innerHTML = icon + '<span>' + message + '</span>';
   document.body.appendChild(el);
+  // Cashier runs in BM — localise the toast text (whole-phrase + pattern rules) when active.
+  if (typeof localizeDOM === 'function') localizeDOM(el);
   setTimeout(() => { el.style.animation = 'fadeOut 0.3s ease forwards'; setTimeout(() => el.remove(), 300); }, 2800);
 }
 
