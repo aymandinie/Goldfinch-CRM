@@ -155,6 +155,19 @@
     'Reward Due': 'Ganjaran Tertunggak', 'Reward Issued': 'Ganjaran Diterbitkan', 'HQ approval': 'Kelulusan HQ',
     'Awaiting HQ Approval': 'Menunggu Kelulusan HQ', 'held as voucher': 'disimpan sebagai baucar',
     'signed up → active': 'mendaftar → aktif', 'Rate card': 'Kad Kadar',
+    /* referral programme dialog + voucher-only / how-to-redeem messaging */
+    'Referral programme': 'Program Rujukan', 'Referral rate card': 'Kad Kadar Rujukan',
+    'Jewellery reward': 'Ganjaran barang kemas', '916 jewellery · no cap': 'barang kemas 916 · tiada had',
+    'Gold bar / bullion': 'Jongkong emas / bulion', 'Flat rebate per weight': 'Rebat rata ikut berat',
+    'see the referral rate card': 'lihat kad kadar rujukan', 'Qualifies': 'Kelayakan',
+    "Referred friend's 1st purchase": 'Pembelian pertama rakan dirujuk', 'Reward form': 'Bentuk ganjaran',
+    'In-store voucher only': 'Baucar dalam kedai sahaja', 'cannot be exchanged for cash': 'tidak boleh ditukar dengan tunai',
+    'How members redeem': 'Cara ahli menebus', 'At the till, next purchase': 'Di kaunter, pembelian seterusnya',
+    'Rewards ▸ voucher QR · one per transaction': 'Ganjaran ▸ QR baucar · satu setiap transaksi',
+    'Auto-approval': 'Kelulusan automatik', 'from issue': 'dari tarikh terbit',
+    'Codes': 'Kod', 'One code per member': 'Satu kod setiap ahli',
+    'voucher only · no cash': 'baucar sahaja · tiada tunai',
+    'Reference only — programme rules are configured by Goldfinch HQ. Referral rewards are voucher-only and cannot be exchanged for cash. Goldfinch Group Berhad reserves the right to amend the terms and conditions without prior notice.': 'Rujukan sahaja — peraturan program ditetapkan oleh HQ Goldfinch. Ganjaran rujukan adalah baucar sahaja dan tidak boleh ditukar dengan tunai. Goldfinch Group Berhad berhak meminda terma dan syarat tanpa notis terlebih dahulu.',
 
     /* ---- reports / atome / BNPL ---- */
     'Adoption': 'Penggunaan', 'Avg purchase': 'Purata Pembelian', 'Combined': 'Gabungan', 'Custom': 'Tersuai',
@@ -311,6 +324,13 @@
     [/^([\d.,]+)(?:st|nd|rd|th) purchase$/, 'pembelian ke-$1'],
     [/^▲ ([\d.,]+) this week$/, '▲ $1 minggu ini'],
     [/^([\d.,]+) months$/, '$1 bulan'],
+
+    /* referral programme composites (voucher-only / approval / redeem) */
+    [/^≤ RM ([\d,]+) instant$/, '≤ RM $1 segera'],
+    [/^> RM ([\d,]+) → HQ approval \((.+) working days\)$/, '> RM $1 → kelulusan HQ ($2 hari bekerja)'],
+    [/^([\d–\-]+) working days$/, '$1 hari bekerja'],
+    [/^Reward is issued as an in-store voucher only — it cannot be exchanged for cash\. The member redeems it at the till on their next purchase \(Rewards ▸ voucher QR, one per transaction\)\. Rewards ≤ RM ([\d,]+) auto-credit; above that they need HQ approval \((.+) working days\)\. One referral code per member\.$/,
+     'Ganjaran diberi sebagai baucar dalam kedai sahaja — tidak boleh ditukar dengan tunai. Ahli menebusnya di kaunter pada pembelian seterusnya (Ganjaran ▸ QR baucar, satu setiap transaksi). Ganjaran ≤ RM $1 auto-kredit; melebihi itu perlukan kelulusan HQ ($2 hari bekerja). Satu kod rujukan setiap ahli.'],
 
     /* generic tails (kept data before/after) */
     [/^(.+) · started (.+)$/, '$1 · mula $2'],

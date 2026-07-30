@@ -1547,10 +1547,10 @@ function renderReferral() {
               <div class="display text-5xl text-white mt-1.5">RM ${fmtNum(totals.earned)}</div>
               <div class="text-xs text-slate-300 mt-2">RM ${fmtNum(totals.pending)} pending · ${qualified} of ${mine.length} friends qualified</div>
             </div>
-            <span class="text-[9px] tracking-wider uppercase text-gold-500/90 border border-gold-500/40 rounded-full px-2 py-1 flex-shrink-0">Held as voucher</span>
+            <span class="text-[9px] tracking-wider uppercase text-gold-500/90 border border-gold-500/40 rounded-full px-2 py-1 flex-shrink-0">Voucher only · no cash</span>
           </div>
           ${totals.awaitingApproval ? `<div class="mt-3 pt-3 border-t border-white/10 text-[11px] text-slate-300 flex items-center gap-1.5"><span class="w-3.5 h-3.5 text-gold-500">${ICONS.clock||''}</span>RM ${fmtNum(totals.awaitingApproval)} awaiting HQ approval · ${(GF_DATA.referralProgram||{}).approvalDaysText||'3–5 working days'}</div>` : ''}
-          <div class="mt-3 pt-3 border-t border-white/10 text-[11px] text-slate-400 leading-relaxed">Rewards are issued as in-store vouchers (valid 3 months) — cash withdrawal isn't available yet. Rewards up to RM ${(GF_DATA.referralProgram||{}).autoApproveLimit||200} are credited instantly; larger rewards go through a quick HQ approval.</div>
+          <div class="mt-3 pt-3 border-t border-white/10 text-[11px] text-slate-400 leading-relaxed">Referral rewards are issued as in-store vouchers only (valid 3 months) — they can't be exchanged for cash. Rewards up to RM ${(GF_DATA.referralProgram||{}).autoApproveLimit||200} credit instantly; larger ones need a quick HQ approval.</div>
         </div>
       </div>
 
@@ -1564,15 +1564,16 @@ function renderReferral() {
         <button type="button" onclick="shareReferral()" class="btn-gold w-full justify-center mt-3 !py-3">${ICONS.whatsapp||ICONS.share} Share with friends</button>
       </div>
 
-      <!-- How it works -->
+      <!-- How it works — earn AND redeem, so the voucher-only flow is unmistakable -->
       <div class="rounded-2xl p-4 mb-4 bg-navy-800 border border-navy-600">
         <div class="text-[10px] tracking-[0.18em] text-slate-300 uppercase mb-3 font-medium">How It Works</div>
         ${[
           ['share','Share your code','Send your code to friends & family.'],
           ['users','They join & buy','Your friend signs up and makes their first qualifying purchase.'],
-          ['gift','You earn RM 2/g','Earn RM 2 per gram they buy — as a voucher valid 3 months. No limit.']
-        ].map(([ic,t,d],i) => `
-          <div class="flex items-start gap-3 ${i<2?'pb-3 mb-3 border-b border-navy-600':''}">
+          ['gift','You earn a voucher','Earn RM 2 per gram they buy — credited to your Rewards as a voucher (valid 3 months), never cash. No limit.'],
+          ['tag','Redeem in-store','Open Rewards, tap your referral voucher, and show its QR to the cashier on your next purchase. One voucher per transaction.']
+        ].map(([ic,t,d],i,arr) => `
+          <div class="flex items-start gap-3 ${i<arr.length-1?'pb-3 mb-3 border-b border-navy-600':''}">
             <div class="w-8 h-8 rounded-lg bg-gold-500/15 text-gold-500 flex items-center justify-center flex-shrink-0"><span class="w-4 h-4">${ICONS[ic]||ICONS.check}</span></div>
             <div>
               <div class="text-sm font-medium text-white leading-tight">${t}</div>
