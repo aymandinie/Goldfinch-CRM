@@ -103,6 +103,7 @@
     'Rings': 'Cincin', 'Bangle': 'Gelang', 'Bangles': 'Gelang', 'Bracelets': 'Gelang Tangan',
     'Necklaces': 'Rantai Leher', 'Earrings': 'Subang', 'Pendants': 'Loket', 'Anklets': 'Gelang Kaki',
     'Gold Bar': 'Jongkong Emas', 'Gold Bars': 'Jongkong Emas', 'Gold Bars · Investment': 'Jongkong Emas · Pelaburan',
+    'Silver Bar': 'Jongkong Perak', 'Silver Bars': 'Jongkong Perak', 'Silver Bars · Investment': 'Jongkong Perak · Pelaburan',
     'Gold bar / bullion': 'Jongkong emas / bulion',
 
     /* ---- new sale / purchase modal ---- */

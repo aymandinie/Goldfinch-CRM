@@ -106,7 +106,8 @@ const GF_DATA = {
     { key: 'GelangKaki', label: 'Anklets',  en: 'Anklet',   color: '#6E8CA0', accessory: true },
     { key: 'Bangle',   label: 'Bangles',    en: 'Bangle',   color: '#4A7A96', accessory: true },
     { key: 'Loket',    label: 'Pendants',   en: 'Pendant',  color: '#7E97AA', accessory: true },
-    { key: 'Gold Bar', label: 'Gold Bars · Investment', en: 'Investment', color: '#C3D0DA', investment: true }
+    { key: 'Gold Bar', label: 'Gold Bars · Investment', en: 'Investment', color: '#C3D0DA', investment: true },
+    { key: 'Silver Bar', label: 'Silver Bars · Investment', en: 'Silver', color: '#A8B3BD', investment: true }
   ],
 
   // Members by product-category preference (for dashboard trend + breakdown)

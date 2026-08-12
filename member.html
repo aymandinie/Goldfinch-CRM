@@ -1358,27 +1358,54 @@ function renderLanguage() {
     <div class="h-8"></div>`;
 }
 
+// Member FAQ — client-supplied (CRM FAQ). Bilingual: follows the portal language toggle (PORTAL_LANG).
+// Tier names (Entry/Bronze/Silver/Gold) stay in English in both languages — they are the brand tiers.
+const HELP_FAQS = {
+  en: [
+    ['How do I sign up and activate my membership?', 'Sign up by completing the registration in the Member’s Portal with any purchase. Your membership is activated on the same or following day of your first purchase.'],
+    ['How do I keep track of my membership status and benefits?', 'Check your membership status and benefits in the Member’s Portal after logging in on the website, or visit any Goldfinch outlet for further assistance.'],
+    ['How do I collect and redeem reward points?', 'You collect reward points on purchases of selected products. Redeem your accumulated points before they expire for gift vouchers or other available gifts. Log in to the Goldfinch website to find out more.'],
+    ['What is the validity of the reward points?', 'Reward points are valid for 1.5 years from the transaction date. Redeem within 1.5 years; otherwise points expire on a first-in, first-out basis. Example: points collected on 1 Jan 2027 expire on 30 June 2028.'],
+    ['How do I upgrade my membership?', 'After a new purchase, your membership is upgraded once your accumulated amount exceeds the minimum for the higher tier within the membership cycle. The system reflects the new tier the following day.'],
+    ['What happens to my rewards and benefits when I’m upgraded?', 'Your rewards and benefits are upgraded to the higher tier accordingly.'],
+    ['How do I maintain my tier? Will my membership be downgraded?', 'To maintain your tier, reach the minimum accumulated amount within the membership cycle. Failing to reach it during the cycle results in your membership being downgraded.'],
+    ['Are there membership fees? How long does membership last?', 'It’s a FREE lifetime membership, activated with any purchase. However, if you make no transactions for 18 consecutive months, your membership becomes dormant and all reward points are reset to zero.'],
+    ['How does the tiered membership work?', 'There are four tiers — Entry, Bronze, Silver and Gold. You move to a higher tier once your accumulated spending during the membership cycle meets that tier’s minimum. Enhanced benefits await in the higher tier.'],
+    ['When does the accumulated amount start to count?', 'The accumulated amount begins counting from your membership activation date or upgrade date.']
+  ],
+  ms: [
+    ['Bagaimana saya mendaftar dan mengaktifkan keahlian?', 'Daftar dengan melengkapkan pendaftaran di Portal Ahli semasa sebarang pembelian. Keahlian anda diaktifkan pada hari yang sama atau keesokan hari selepas pembelian pertama anda.'],
+    ['Bagaimana saya menyemak status dan faedah keahlian?', 'Semak status dan faedah keahlian anda di Portal Ahli selepas log masuk di laman web, atau kunjungi mana-mana cawangan Goldfinch untuk bantuan lanjut.'],
+    ['Bagaimana saya mengumpul dan menebus mata ganjaran?', 'Anda mengumpul mata ganjaran atas pembelian produk terpilih. Tebus mata terkumpul sebelum tamat tempoh untuk baucar hadiah atau hadiah lain yang tersedia. Log masuk ke laman web Goldfinch untuk maklumat lanjut.'],
+    ['Berapakah tempoh sah mata ganjaran?', 'Mata ganjaran sah selama 1.5 tahun dari tarikh transaksi. Tebus dalam tempoh 1.5 tahun; jika tidak, mata akan luput mengikut asas masuk dahulu, keluar dahulu. Contoh: mata dikumpul pada 1 Jan 2027 akan luput pada 30 Jun 2028.'],
+    ['Bagaimana saya menaik taraf keahlian?', 'Selepas pembelian baharu, keahlian anda dinaik taraf apabila jumlah terkumpul melebihi minimum untuk peringkat lebih tinggi dalam kitaran keahlian. Sistem akan memaparkan peringkat baharu pada keesokan hari.'],
+    ['Apa berlaku kepada ganjaran dan faedah apabila dinaik taraf?', 'Ganjaran dan faedah anda akan dinaik taraf ke peringkat lebih tinggi sewajarnya.'],
+    ['Bagaimana saya mengekalkan peringkat? Adakah keahlian akan diturunkan taraf?', 'Untuk mengekalkan peringkat anda, capai jumlah terkumpul minimum dalam kitaran keahlian. Kegagalan mencapainya dalam kitaran akan menyebabkan keahlian anda diturunkan taraf.'],
+    ['Adakah yuran keahlian? Berapa lama tempoh keahlian?', 'Ini keahlian seumur hidup PERCUMA, diaktifkan dengan sebarang pembelian. Namun, jika anda tiada transaksi selama 18 bulan berturut-turut, keahlian anda menjadi tidak aktif dan semua mata ganjaran ditetapkan semula kepada sifar.'],
+    ['Bagaimana keahlian berperingkat berfungsi?', 'Terdapat empat peringkat — Entry, Bronze, Silver dan Gold. Anda naik ke peringkat lebih tinggi apabila perbelanjaan terkumpul anda dalam kitaran keahlian mencapai minimum peringkat tersebut. Faedah lebih baik menanti di peringkat lebih tinggi.'],
+    ['Bilakah jumlah terkumpul mula dikira?', 'Jumlah terkumpul mula dikira dari tarikh pengaktifan keahlian atau tarikh naik taraf anda.']
+  ]
+};
 function renderHelp() {
-  const faqs = [
-    ['How do I earn points?', 'You earn points on every purchase, by gold grade — 1 pt per RM 10 on 999.9, RM 5 on 916, RM 2 on others.'],
-    ['When do vouchers expire?', 'Each voucher shows its expiry on the Rewards tab. Welcome vouchers are valid 6 months from joining.'],
-    ['How do installments work?', '0% interest BNPL via Atome, SPayLater or GrabPayLater. Track plans under Installments.'],
-    ['How do I move up a tier?', 'Tiers are based on points. See your progress under Tier Status.']
-  ];
+  const ms = (typeof PORTAL_LANG !== 'undefined' && PORTAL_LANG === 'ms');
+  const L = ms
+    ? { help:'Bantuan & sokongan', acct:'Akaun', call:'Panggil', email:'E-mel', faq:'Soalan Lazim' }
+    : { help:'Help & support',    acct:'Account', call:'Call',   email:'Email', faq:'Frequently asked' };
+  const faqs = HELP_FAQS[ms ? 'ms' : 'en'];
   return `
-    ${memberSubHeader('Help & support', 'Account')}
+    ${memberSubHeader(L.help, L.acct)}
     <section class="px-5 py-4 space-y-4">
       <div class="grid grid-cols-3 gap-3">
         <a href="https://wa.me/6042289988" target="_blank" rel="noopener" class="rounded-2xl bg-navy-800 border border-navy-600 p-4 flex flex-col items-center gap-2 hover:bg-navy-700 transition"><span class="w-6 h-6 text-pos">${ICONS.whatsapp||ICONS.chat}</span><span class="text-[11px] text-white font-medium">WhatsApp</span></a>
-        <a href="tel:+6042289988" class="rounded-2xl bg-navy-800 border border-navy-600 p-4 flex flex-col items-center gap-2 hover:bg-navy-700 transition"><span class="w-6 h-6 text-gold-500">${ICONS.phone||ICONS.chat}</span><span class="text-[11px] text-white font-medium">Call</span></a>
-        <a href="mailto:support@goldfinch.my" class="rounded-2xl bg-navy-800 border border-navy-600 p-4 flex flex-col items-center gap-2 hover:bg-navy-700 transition"><span class="w-6 h-6 text-slate-300">${ICONS.mail||ICONS.chat}</span><span class="text-[11px] text-white font-medium">Email</span></a>
+        <a href="tel:+6042289988" class="rounded-2xl bg-navy-800 border border-navy-600 p-4 flex flex-col items-center gap-2 hover:bg-navy-700 transition"><span class="w-6 h-6 text-gold-500">${ICONS.phone||ICONS.chat}</span><span class="text-[11px] text-white font-medium">${L.call}</span></a>
+        <a href="mailto:support@goldfinch.my" class="rounded-2xl bg-navy-800 border border-navy-600 p-4 flex flex-col items-center gap-2 hover:bg-navy-700 transition"><span class="w-6 h-6 text-slate-300">${ICONS.mail||ICONS.chat}</span><span class="text-[11px] text-white font-medium">${L.email}</span></a>
       </div>
       <div>
-        <div class="text-[10px] tracking-[0.18em] uppercase text-slate-300 font-medium mb-2 px-1">Frequently asked</div>
+        <div class="text-[10px] tracking-[0.18em] uppercase text-slate-300 font-medium mb-2 px-1">${L.faq}</div>
         <div class="rounded-2xl bg-navy-800 border border-navy-600 overflow-hidden">
           ${faqs.map(([q,a])=>`
             <details class="border-b border-navy-600 last:border-0 group">
-              <summary class="flex items-center justify-between px-4 py-3.5 cursor-pointer list-none"><span class="text-sm text-white font-medium pr-3">${q}</span><span class="w-4 h-4 text-slate-400 group-open:rotate-90 transition-transform">${ICONS.chevR}</span></summary>
+              <summary class="flex items-center justify-between px-4 py-3.5 cursor-pointer list-none"><span class="text-sm text-white font-medium pr-3">${q}</span><span class="w-4 h-4 text-slate-400 group-open:rotate-90 transition-transform flex-shrink-0">${ICONS.chevR}</span></summary>
               <div class="px-4 pb-3.5 -mt-1 text-[13px] text-slate-300 leading-relaxed">${a}</div>
             </details>`).join('')}
         </div>
