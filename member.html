@@ -198,6 +198,7 @@
 </div>
 
 <script src="assets/qrcode.min.js"></script>
+<script src="assets/i18n.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/engine.js"></script>
 <script src="assets/components.js"></script>
@@ -266,18 +267,24 @@ function toggleTheme() {
   route();
 }
 
-/* F23 — English + Bahasa Melayu, BM actually switches the portal chrome. */
-let PORTAL_LANG = 'en';
+/* F23 — English + Bahasa Melayu. The whole portal translates: nav labels via t() below, and every
+   other rendered string via the shared DOM localiser (assets/i18n.js localizeDOM), driven by
+   PORTAL_LANG. The member's choice is remembered in localStorage (gf_portal_lang). */
+let PORTAL_LANG = (function(){ try { return localStorage.getItem('gf_portal_lang') || 'en'; } catch(e){ return 'en'; } })();
 const I18N = {
   en: { 'nav.home':'Home','nav.wallet':'Card','nav.refer':'Refer','nav.rewards':'Rewards','nav.account':'Profile',
         'home.refer':'Refer & Earn','home.share':'Share on WhatsApp','home.featured':'Featured',
-        'lang.title':'Language','lang.note':'This switches the app chrome. Full content translation follows.' },
+        'lang.title':'Language','lang.note':'Switches the entire portal — labels and content — to your chosen language.' },
   ms: { 'nav.home':'Utama','nav.wallet':'Kad','nav.refer':'Rujuk','nav.rewards':'Ganjaran','nav.account':'Profil',
         'home.refer':'Rujuk & Menang','home.share':'Kongsi di WhatsApp','home.featured':'Pilihan',
-        'lang.title':'Bahasa','lang.note':'Ini menukar antara muka aplikasi. Terjemahan penuh menyusul.' }
+        'lang.title':'Bahasa','lang.note':'Menukar keseluruhan portal — label dan kandungan — ke bahasa pilihan anda.' }
 };
 function t(key, fallback){ const d=I18N[PORTAL_LANG]||I18N.en; return d[key]!=null?d[key] : (I18N.en[key]!=null?I18N.en[key] : (fallback!=null?fallback:key)); }
-function setLang(l){ PORTAL_LANG=l; renderNav(); route(); toast(l==='ms'?'Bahasa ditukar ke Bahasa Melayu':'Language set to English','success'); }
+// Keep the DOM localiser's language flag in step with the portal's choice (no gf_lang write — that
+// key belongs to the CRM cashier toggle; the portal persists its own gf_portal_lang).
+function syncPortalLang(){ if (typeof window !== 'undefined') window.GF_LANG = (PORTAL_LANG === 'ms') ? 'ms' : 'en'; }
+syncPortalLang();
+function setLang(l){ PORTAL_LANG=l; try { localStorage.setItem('gf_portal_lang', l); } catch(e){} syncPortalLang(); renderNav(); route(); toast(l==='ms'?'Bahasa ditukar ke Bahasa Melayu':'Language set to English','success'); }
 
 function renderNav() {
   const hash = location.hash.replace('#','') || 'home';
@@ -345,6 +352,8 @@ function route() {
     if (nav) nav.style.display = 'none';
     window.scrollTo(0, 0);
     applyTheme();
+    syncPortalLang();
+    if (typeof localizeDOM === 'function') localizeDOM(pc);
     return;
   }
   document.getElementById('pwaContent').classList.remove('signin-bg');
@@ -363,7 +372,11 @@ function route() {
   renderNav();
   const r = RENDERERS[section];
   // §C.2 — real fallback so an unknown hash never freezes the previous screen.
-  document.getElementById('pwaContent').innerHTML = r ? r(sub) : renderNotFound(hash);
+  const pc = document.getElementById('pwaContent');
+  pc.innerHTML = r ? r(sub) : renderNotFound(hash);
+  // Full-portal BM: translate every rendered string (nav labels already come from t()).
+  syncPortalLang();
+  if (typeof localizeDOM === 'function') { localizeDOM(pc); if (nav) localizeDOM(nav); }
   mountCard3D();
   applyTheme();
   // §C.3 — restore scroll on back; top of page on forward.
@@ -1039,7 +1052,7 @@ function referralConvertInner(max){
     </div>`;
 }
 // In-place re-render (no re-animation) so the stepper feels instant.
-function reRenderReferralConvert(max){ const b = document.getElementById('portalSheetBody'); if (b) b.innerHTML = referralConvertInner(max); }
+function reRenderReferralConvert(max){ const b = document.getElementById('portalSheetBody'); if (b) { b.innerHTML = referralConvertInner(max); if (typeof localizeDOM === 'function') localizeDOM(b); } }
 function stepReferralConvert(delta, max){ REF_CONVERT_AMT = Math.min(max, Math.max(10, REF_CONVERT_AMT + delta)); reRenderReferralConvert(max); }
 function setReferralConvert(v, max){ REF_CONVERT_AMT = Math.min(max, Math.max(10, v)); reRenderReferralConvert(max); }
 function convertReferralToVoucher(amt){
@@ -1223,6 +1236,8 @@ function openSheet(html) {
   const s = document.getElementById('portalSheet'), body = document.getElementById('portalSheetBody');
   if (!s || !body) return;
   body.innerHTML = html; body.classList.remove('sheet-exit'); body.classList.add('sheet-enter');
+  syncPortalLang();
+  if (typeof localizeDOM === 'function') localizeDOM(body);   // sheets/modals render outside route()
   s.classList.remove('hidden'); document.body.style.overflow = 'hidden';
 }
 function closeSheet() {
