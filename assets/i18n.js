@@ -33,8 +33,8 @@
     'View all': 'Lihat semua', 'View member': 'Lihat Ahli', 'Void / refund': 'Batal / Bayar Balik',
     'Add Member ': 'Tambah Ahli', 'Save sale': 'Simpan Jualan', 'Record sale': 'Rekod Jualan',
     'Edit outlet': 'Edit Cawangan', 'Redeem in-store': 'Tebus di Kedai', 'Claim →': 'Tuntut →',
-    'Next': 'Seterusnya', 'Prev': 'Sebelum', 'Mark all read': 'Tanda semua dibaca',
-    'Scan QR': 'Imbas QR', 'Enrol new': 'Daftar baharu', 'Browse active…': 'Semak imbas yang aktif…',
+    'Next': 'Seterusnya', 'Prev': 'Sebelumnya', 'Mark all read': 'Tanda semua dibaca',
+    'Scan QR': 'Imbas QR', 'Enrol new': 'Daftar baharu', 'Browse active…': 'Lihat yang aktif…',
     'Sign out': 'Log keluar', 'Back to reports': 'Kembali ke laporan', 'Upload provider data': 'Muat naik data pembekal',
     'View full log': 'Lihat log penuh', 'View rules': 'Lihat peraturan', 'view rate card →': 'lihat kad kadar →',
     'Add item ': 'Tambah Item',
@@ -56,11 +56,11 @@
     'Eligible tier': 'Peringkat (Tier) Layak', 'Discount value': 'Nilai Diskaun', 'My Vouchers': 'Baucar Saya',
     'Membership Card': 'Kad Keahlian', 'Your purchases': 'Pembelian Anda', 'Your installments': 'Ansuran Anda',
     'Tier Status': 'Status Peringkat (Tier)', 'Revenue': 'Hasil', 'Transactions': 'Transaksi', 'Avg sale': 'Purata Jualan',
-    'Grams sold': 'Gram Terjual', 'Reward': 'Ganjaran', 'Reward due': 'Ganjaran Tertunggak', 'Rewarded': 'Diberi Ganjaran',
-    'Pending join': 'Menunggu Sertai', 'Referred friend': 'Rakan Dirujuk', 'Referrer': 'Perujuk',
+    'Grams sold': 'Gram Terjual', 'Reward': 'Ganjaran', 'Reward due': 'Ganjaran Belum Diberi', 'Rewarded': 'Diberi Ganjaran',
+    'Pending join': 'Belum Sertai', 'Referred friend': 'Rakan Dirujuk', 'Referrer': 'Perujuk',
     'Voucher expiry': 'Tamat Baucar', 'Status points': 'Mata Status', 'Redeemable points': 'Mata Boleh Tebus',
     'Claim a reward': 'Tuntut Ganjaran', 'Redeem your points': 'Tebus Mata Anda', 'Settled': 'Selesai',
-    'Voided': 'Dibatal', 'Points balance': 'Baki Mata', 'Points Balance': 'Baki Mata',
+    'Voided': 'Dibatalkan', 'Points balance': 'Baki Mata', 'Points Balance': 'Baki Mata',
     'How your tier works': 'Cara Peringkat Anda Berfungsi', 'How to redeem in-store': 'Cara Tebus di Kedai',
     'spend on rewards': 'belanja untuk ganjaran', 'keeps your tier': 'mengekalkan peringkat anda',
     'redeemable points · spendable': 'mata boleh tebus · boleh dibelanja', 'Member profile': 'Profil Ahli',
@@ -111,7 +111,7 @@
     'Existing member': 'Ahli sedia ada', 'Cash': 'Tunai', 'Credit Card': 'Kad Kredit', 'Debit Card': 'Kad Debit',
     'Other': 'Lain-lain', 'BNPL / Installment': 'BNPL / Ansuran', 'No voucher applied.': 'Tiada baucar digunakan.',
     'One voucher per transaction': 'Satu baucar setiap transaksi', 'not voucher-eligible': 'tidak layak baucar',
-    'Workmanship (upah)': 'Upah', 'Upah (workmanship) earns points but is': 'Upah memperoleh mata tetapi',
+    'Workmanship (upah)': 'Upah', 'Upah (workmanship) earns points but is': 'Upah dapat mata tetapi',
     'as the payment method to split this into monthly payments.': 'sebagai kaedah pembayaran untuk membahagikannya kepada bayaran bulanan.',
     'Plan': 'Pelan', 'not enrolled': 'belum daftar',
 
@@ -124,7 +124,7 @@
     'Welcome reward': 'Ganjaran Selamat Datang', 'Birthday': 'Hari Lahir', 'Birthday bonus': 'Bonus Hari Lahir',
     'Birthday reward': 'Ganjaran Hari Lahir', 'Birthday reward · redeemed': 'Ganjaran Hari Lahir · ditebus',
     'Birthday gift': 'Hadiah Hari Lahir', 'Successful referral': 'Rujukan berjaya', 'on sign-up': 'semasa pendaftaran',
-    'from date of issue': 'dari tarikh terbit', 'one-time / year': 'sekali / tahun', 'no limit': 'tiada had',
+    'from date of issue': 'dari tarikh dikeluarkan', 'one-time / year': 'sekali / tahun', 'no limit': 'tiada had',
     'per referral · no limit': 'setiap rujukan · tiada had', 'Flat by weight': 'Tetap mengikut berat',
     'paid after friend’s first qualifying buy': 'dibayar selepas pembelian layak pertama rakan',
     'Auto-issued on DOB · contracted trigger': 'Dikeluarkan auto pada Tarikh Lahir · pencetus kontrak',
@@ -134,8 +134,8 @@
     'ACTIVE': 'AKTIF', 'USED': 'TELAH GUNA', 'EXPIRED': 'LUPUT', 'LOCKED': 'TERKUNCI',
     'Voucher': 'Baucar', 'VOUCHER': 'BAUCAR', 'Voucher Pool': 'Kumpulan Baucar', 'Voucher Stats': 'Statistik Baucar',
     'Voucher credit earned': 'Kredit baucar diperoleh', 'Voucher expiring soon': 'Baucar akan luput tidak lama lagi',
-    'Vouchers · per week': 'Baucar · setiap minggu', 'Recent Redemptions': 'Tebusan Terkini',
-    'Redemption Trend': 'Trend Tebusan', 'Redemption rules': 'Peraturan tebusan', 'Redeemed / Issued': 'Ditebus / Dikeluarkan',
+    'Vouchers · per week': 'Baucar · setiap minggu', 'Recent Redemptions': 'Penebusan Terkini',
+    'Redemption Trend': 'Trend Penebusan', 'Redemption rules': 'Peraturan penebusan', 'Redeemed / Issued': 'Ditebus / Dikeluarkan',
     'Issued': 'Dikeluarkan', 'Policy': 'Dasar', 'When': 'Bila', 'In store': 'Di kedai', 'GIFT': 'HADIAH',
     'Applied at checkout': 'Digunakan semasa pembayaran', 'Member presents': 'Ahli menunjukkan',
     'Cashier enters it': 'Juruwang memasukkannya', 'the voucher QR or code from their app': 'QR atau kod baucar dari aplikasi mereka',
@@ -145,7 +145,7 @@
     'Aidiladha gift purchase': 'Pembelian hadiah Aidiladha', 'Warisan Malaya purchase': 'Pembelian Warisan Malaya',
     'Pesona Tiga Collection': 'Koleksi Pesona Tiga', 'VIP Preview': 'Pratonton VIP', 'Birthday Special': 'Istimewa Hari Lahir',
     'Birthday gift · redeemed': 'Hadiah Hari Lahir · ditebus', 'Merdeka Charms · lapsed': 'Merdeka Charms · tamat tempoh',
-    'Only HQ Admin can issue or void vouchers': 'Hanya Admin HQ boleh terbit atau batalkan baucar',
+    'Only HQ Admin can issue or void vouchers': 'Hanya Admin HQ boleh keluarkan atau batalkan baucar',
     'Cannot be exchanged for cash · non-transferable': 'Tidak boleh ditukar dengan tunai · tidak boleh dipindah milik',
     'Not valid on workmanship (upah)': 'Tidak sah untuk upah',
     'Applies to BNPL / installment purchases too': 'Turut terpakai untuk pembelian BNPL / ansuran',
@@ -154,8 +154,8 @@
 
     /* ---- referrals ---- */
     'Referral Ledger': 'Lejar Rujukan', 'Total Referrals': 'Jumlah Rujukan', 'Ref ID': 'ID Rujukan',
-    'Conversion': 'Penukaran', 'Qualified': 'Layak', 'Qualified · reward due': 'Layak · ganjaran tertunggak',
-    'Reward Due': 'Ganjaran Tertunggak', 'Reward Issued': 'Ganjaran Dikeluarkan', 'HQ approval': 'Kelulusan HQ',
+    'Conversion': 'Penukaran', 'Qualified': 'Layak', 'Qualified · reward due': 'Layak · ganjaran belum diberi',
+    'Reward Due': 'Ganjaran Belum Diberi', 'Reward Issued': 'Ganjaran Dikeluarkan', 'HQ approval': 'Kelulusan HQ',
     'Awaiting HQ Approval': 'Menunggu Kelulusan HQ', 'held as voucher': 'disimpan sebagai baucar',
     'signed up → active': 'mendaftar → aktif', 'Rate card': 'Kad Kadar',
     /* referral programme dialog + voucher-only / how-to-redeem messaging */
@@ -167,7 +167,7 @@
     'In-store voucher only': 'Baucar dalam kedai sahaja', 'cannot be exchanged for cash': 'tidak boleh ditukar dengan tunai',
     'How members redeem': 'Cara ahli menebus', 'At the till, next purchase': 'Di kaunter, pembelian seterusnya',
     'Rewards ▸ voucher QR · one per transaction': 'Ganjaran ▸ QR baucar · satu setiap transaksi',
-    'Auto-approval': 'Kelulusan automatik', 'from issue': 'dari tarikh terbit',
+    'Auto-approval': 'Kelulusan automatik', 'from issue': 'dari tarikh dikeluarkan',
     'Codes': 'Kod', 'One code per member': 'Satu kod setiap ahli',
     'voucher only · no cash': 'baucar sahaja · tiada tunai',
     'Reference only — programme rules are configured by Goldfinch HQ. Referral rewards are voucher-only and cannot be exchanged for cash. Goldfinch Group Berhad reserves the right to amend the terms and conditions without prior notice.': 'Rujukan sahaja — peraturan program ditetapkan oleh HQ Goldfinch. Ganjaran rujukan adalah baucar sahaja dan tidak boleh ditukar dengan tunai. Goldfinch Group Berhad berhak meminda terma dan syarat tanpa notis terlebih dahulu.',
@@ -187,8 +187,8 @@
     'Search this outlet’s members…': 'Cari ahli cawangan ini…',
     'Search this outlet’s plans…': 'Cari pelan cawangan ini…',
     'Every invoice rung up at this outlet — open any one for the full breakdown.': 'Setiap invois yang direkod di cawangan ini — buka mana-mana untuk perincian penuh.',
-    'Higher-purity gold earns fewer points per RM (higher unit value). Same for every tier.': 'Emas lebih tulen memperoleh mata lebih sedikit setiap RM (nilai setiap unit lebih tinggi). Sama untuk setiap peringkat.',
-    'Members earn a gold-weight reward for every friend they bring in — no cap.': 'Ahli memperoleh ganjaran ikut berat emas bagi setiap rakan yang dibawa masuk — tiada had.',
+    'Higher-purity gold earns fewer points per RM (higher unit value). Same for every tier.': 'Emas lebih tulen dapat mata lebih sedikit setiap RM (nilai setiap unit lebih tinggi). Sama untuk setiap peringkat.',
+    'Members earn a gold-weight reward for every friend they bring in — no cap.': 'Ahli dapat ganjaran ikut berat emas bagi setiap rakan yang dibawa masuk — tiada had.',
     'Points calculated on the total bill including workmanship (upah).': 'Mata dikira atas jumlah bil termasuk upah.',
     'Points earned by gold grade on the total bill including workmanship — same rate for every tier.': 'Mata diperoleh mengikut gred emas atas jumlah bil termasuk upah — kadar sama untuk setiap peringkat.',
     'Estimated from plan term and start date. Goldfinch is paid in full at point of sale and does not receive repayment data from the provider.': 'Dianggarkan daripada tempoh pelan dan tarikh mula. Goldfinch dibayar penuh pada masa jualan dan tidak menerima data bayaran balik daripada pembekal.',
@@ -207,7 +207,7 @@
     'BNPL installment provider': 'Pembekal ansuran BNPL', 'Revenue recognised via BNPL': 'Hasil diiktiraf melalui BNPL',
     'Recognised via Atome': 'Diiktiraf melalui Atome', 'Recognised via Grab': 'Diiktiraf melalui Grab',
     'Recognised via Shopee': 'Diiktiraf melalui Shopee', 'Monthly BNPL sales value recognised (RM)': 'Nilai jualan BNPL bulanan diiktiraf (RM)',
-    'Tracked via CRM entry · no live provider API': 'Dijejak melalui kemasukan CRM · tiada API pembekal langsung',
+    'Tracked via CRM entry · no live provider API': 'Dijejak melalui kemasukan data CRM · tiada API pembekal langsung',
 
     /* ---- design page ---- */
     'Design code not found.': 'Kod reka bentuk tidak ditemui.',
@@ -244,7 +244,7 @@
 
     /* wallet / membership card */
     'Add to': 'Tambah ke', 'Affordable Luxury for Everyone': 'Kemewahan Mampu Milik untuk Semua',
-    'Home outlet': 'Cawangan Asal', 'Member ID': 'ID Ahli', 'Refresh': 'Segar Semula', 'Scan at counter': 'Imbas di Kaunter',
+    'Home outlet': 'Cawangan Asal', 'Member ID': 'ID Ahli', 'Refresh': 'Kemas kini', 'Scan at counter': 'Imbas di Kaunter',
     'Move your phone or drag the card · scan below at any counter': 'Gerakkan telefon atau seret kad · imbas di bawah di mana-mana kaunter',
     'Scannable at any Goldfinch counter — no plastic, no app to install.': 'Boleh diimbas di mana-mana kaunter Goldfinch — tiada kad plastik, tiada apl untuk dipasang.',
     'View membership details': 'Lihat Butiran Keahlian',
@@ -274,7 +274,7 @@
     'Your details are held securely by Goldfinch.': 'Butiran anda disimpan dengan selamat oleh Goldfinch.',
 
     /* language */
-    'Default': 'Lalai',
+    'Default': 'Asal',
 
     /* rewards — claim + list + how-to-redeem */
     'Spend redeemable points to claim a voucher — it lands in': 'Belanja mata boleh tebus untuk menuntut baucar — ia masuk ke',
@@ -287,7 +287,7 @@
     'One voucher per transaction · Not valid on workmanship (upah) · Cannot be exchanged for cash · Non-transferable · Subject to each voucher\'s own validity date. Goldfinch Group Berhad reserves the right to amend the terms and conditions without prior notice.': 'Satu baucar setiap transaksi · Tidak sah untuk upah · Tidak boleh ditukar dengan tunai · Tidak boleh dipindah milik · Tertakluk pada tarikh sah setiap baucar. Goldfinch Group Berhad berhak meminda terma dan syarat tanpa notis terlebih dahulu.',
     'Your Gold benefits': 'Faedah Gold Anda', 'No vouchers in this category yet.': 'Tiada baucar dalam kategori ini lagi.',
     'VIP vouchers · 7-day early access · priority service · VIP events': 'Baucar VIP · akses awal 7 hari · perkhidmatan keutamaan · acara VIP',
-    'SELECTED OUTLETS': 'CAWANGAN TERPILIH', 'FESTIVE': 'PERAYAAN', 'OFFER': 'TAWARAN', 'WELCOME': 'SELAMAT DATANG', 'WIN-BACK': 'TARIK SEMULA',
+    'SELECTED OUTLETS': 'CAWANGAN TERPILIH', 'FESTIVE': 'PERAYAAN', 'OFFER': 'TAWARAN', 'WELCOME': 'SELAMAT DATANG', 'WIN-BACK': 'MENANG SEMULA (WIN-BACK)',
     'Gift': 'Hadiah', 'Voucher code': 'Kod Baucar', 'Done': 'Selesai',
     'Show this QR to the cashier at any Goldfinch outlet. Once they scan it, the voucher is applied to your purchase and marked used automatically.': 'Tunjukkan QR ini kepada juruwang di mana-mana cawangan Goldfinch. Setelah mereka mengimbasnya, baucar akan digunakan pada pembelian anda dan ditanda telah guna secara automatik.',
     'One voucher per transaction · not valid on workmanship (upah) · non-transferable · no cash value.': 'Satu baucar setiap transaksi · tidak sah untuk upah · tidak boleh dipindah milik · tiada nilai tunai.',
@@ -296,7 +296,7 @@
     /* voucher detail sheet + T&C bullets */
     'Any Goldfinch outlet, nationwide': 'Mana-mana cawangan Goldfinch, seluruh negara',
     'Minimum spend': 'Perbelanjaan Minimum', 'Redeemable at': 'Boleh Ditebus di', 'Valid until': 'Sah sehingga', 'All tiers': 'Semua Peringkat (Tier)',
-    'Cannot be used to offset the workmanship fee (upah).': 'Tidak boleh digunakan untuk menampung yuran upah.',
+    'Cannot be used to offset the workmanship fee (upah).': 'Tidak boleh digunakan untuk menolak caj upah.',
     'Non-transferable, no cash value.': 'Tidak boleh dipindah milik, tiada nilai tunai.', 'One per member.': 'Satu setiap ahli.',
     'Single transaction; unused balance forfeited.': 'Satu transaksi; baki tidak digunakan akan hangus.',
     'Goldfinch Group Berhad reserves the right to amend the terms and conditions without prior notice.': 'Goldfinch Group Berhad berhak meminda terma dan syarat tanpa notis terlebih dahulu.',
@@ -427,7 +427,7 @@
     [/^([\d.,]+) Bonus Points$/, '$1 Mata Bonus'],
     [/^([\d.,]+) Bonus Pts$/, '$1 Mata Bonus'],
     [/^([\d.,]+) unredeemed pts × (RM\s*[\d,]+(?:\.\d+)?)$/, '$1 mata belum tebus × $2'],
-    [/^Earns ~([\d.,]+) pts$/, 'Memperoleh ~$1 mata'],
+    [/^Earns ~([\d.,]+) pts$/, 'Dapat ~$1 mata'],
 
     /* purchase-by-grade lines */
     [/^Purchase · ([\d.,]+) Pure Gold$/, 'Pembelian · $1 Emas Tulen'],
@@ -564,7 +564,7 @@
     [/^Convert your credit into a voucher in (RM\s*[\d,]+(?:\.\d+)?) steps — it lands in$/, 'Tukar kredit anda menjadi baucar dalam gandaan $1 — ia masuk ke'],
     [/^ready to use in-store\. Referral credit is voucher-only \(valid (\d+) months\) and can't be exchanged for cash\.$/, 'sedia digunakan di kedai. Kredit rujukan adalah baucar sahaja (sah $1 bulan) dan tidak boleh ditukar dengan tunai.'],
     [/^Convert your credit into a voucher in (RM\s*[\d,]+(?:\.\d+)?) steps — it appears in Rewards\. Show its QR to the cashier on your next purchase\.$/, 'Tukar kredit anda menjadi baucar dalam gandaan $1 — ia muncul dalam Ganjaran. Tunjukkan QR-nya kepada juruwang pada pembelian anda seterusnya.'],
-    [/^Gold bars, silver bars & special items earn a flat rebate by weight\. Jewellery earns (RM\s*[\d,]+(?:\.\d+)?) \/ g\.$/, 'Jongkong emas, jongkong perak & item istimewa memperoleh rebat rata ikut berat. Barang kemas memperoleh $1 / g.'],
+    [/^Gold bars, silver bars & special items earn a flat rebate by weight\. Jewellery earns (RM\s*[\d,]+(?:\.\d+)?) \/ g\.$/, 'Jongkong emas, jongkong perak & item istimewa dapat rebat rata ikut berat. Barang kemas dapat $1 / g.'],
 
     /* referral convert sheet */
     [/^Convert · (RM\s*[\d,]+(?:\.\d+)?) voucher$/, 'Tukar · baucar $1'],
@@ -580,8 +580,8 @@
     [/^(RM\s*[\d,]+(?:\.\d+)?) single receipt$/, '$1 satu resit'],
     [/^Minimum spend (RM\s*[\d,]+(?:\.\d+)?) in a single receipt\.$/, 'Perbelanjaan minimum $1 dalam satu resit.'],
     [/^Valid (\d+) months from join\.$/, 'Sah $1 bulan dari tarikh sertai.'],
-    [/^Valid (\d+) months from issue\.$/, 'Sah $1 bulan dari tarikh terbit.'],
-    [/^Valid for (\d+) months from the date of issue\.$/, 'Sah selama $1 bulan dari tarikh terbit.'],
+    [/^Valid (\d+) months from issue\.$/, 'Sah $1 bulan dari tarikh dikeluarkan.'],
+    [/^Valid for (\d+) months from the date of issue\.$/, 'Sah selama $1 bulan dari tarikh dikeluarkan.'],
     [/^Valid to (\d{1,2} \w+ \d{4})\.$/, 'Sah sehingga $1.'],
     [/^Claimed with ([\d,]+) points\.$/, 'Dituntut dengan $1 mata.'],
     [/^Claimed with ([\d,]+) points$/, 'Dituntut dengan $1 mata'],
@@ -591,7 +591,7 @@
     /* tier-carousel benefit lines (with data) */
     [/^Welcome (RM\s*[\d,]+(?:\.\d+)?) voucher · valid (\d+) months$/, 'Baucar selamat datang $1 · sah $2 bulan'],
     [/^Maintain with (RM\s*[\d,]+(?:\.\d+)?) \/ year$/, 'Kekalkan dengan $1 / tahun'],
-    [/^([\d,]+) pts = (RM\s*[\d,]+(?:\.\d+)?) redemption$/, '$1 mata = tebusan $2'],
+    [/^([\d,]+) pts = (RM\s*[\d,]+(?:\.\d+)?) redemption$/, '$1 mata = penebusan $2'],
     [/^([\d.,]+)-day early access$/, 'akses awal $1 hari'],
     [/^From ([\d,]+) pts$/, 'Dari $1 mata'],
 
