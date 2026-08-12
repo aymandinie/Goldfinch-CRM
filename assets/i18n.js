@@ -73,9 +73,9 @@
     'Entered by': 'Dimasukkan oleh', 'INVOICE NUMBER': 'NOMBOR INVOIS', 'Invoices': 'Invois',
     'Invoice · sales record': 'Invois · rekod jualan', 'SALE DATE / TIME': 'TARIKH / MASA JUALAN',
     'PAYMENT METHOD': 'KAEDAH PEMBAYARAN', 'Paying by': 'Bayar dengan', 'sales records': 'rekod jualan',
-    'Grade · Grams': 'Gred · Gram', 'Started': 'Dimulakan', 'Last synced': 'Segerak kali akhir',
+    'Grade · Grams': 'Gred · Gram', 'Started': 'Dimulakan', 'Last synced': 'Kemas kini kali akhir',
     'Sale date drives every report. Backdating beyond 7 days needs HQ Admin.': 'Tarikh jualan menentukan setiap laporan. Tarikh lampau melebihi 7 hari perlukan HQ Admin.',
-    '— applies to installment (Atome) purchases too. Gold bars default upah 0.': '— turut terpakai untuk pembelian ansuran (Atome). Jongkong emas: upah lalai 0.',
+    '— applies to installment (Atome) purchases too. Gold bars default upah 0.': '— turut terpakai untuk pembelian ansuran (Atome). Jongkong emas biasanya tiada upah.',
     'not voucher-eligible': 'tidak layak baucar', 'One voucher per transaction': 'Satu baucar setiap transaksi',
     'scan or type a code · one per transaction': 'imbas atau taip kod · satu setiap transaksi',
     'Term': 'Tempoh', 'Est. instalment': 'Anggaran ansuran', 'Frequency': 'Kekerapan', 'Monthly': 'Bulanan',
@@ -105,7 +105,7 @@
     'Necklaces': 'Rantai Leher', 'Earrings': 'Subang', 'Pendants': 'Loket', 'Anklets': 'Gelang Kaki',
     'Gold Bar': 'Jongkong Emas', 'Gold Bars': 'Jongkong Emas', 'Gold Bars · Investment': 'Jongkong Emas · Pelaburan',
     'Silver Bar': 'Jongkong Perak', 'Silver Bars': 'Jongkong Perak', 'Silver Bars · Investment': 'Jongkong Perak · Pelaburan',
-    'Gold bar / bullion': 'Jongkong emas / bulion',
+    'Gold bar / bullion': 'Jongkong emas / emas pelaburan',
 
     /* ---- new sale / purchase modal ---- */
     'Existing member': 'Ahli sedia ada', 'Cash': 'Tunai', 'Credit Card': 'Kad Kredit', 'Debit Card': 'Kad Debit',
@@ -127,16 +127,16 @@
     'from date of issue': 'dari tarikh terbit', 'one-time / year': 'sekali / tahun', 'no limit': 'tiada had',
     'per referral · no limit': 'setiap rujukan · tiada had', 'Flat by weight': 'Tetap mengikut berat',
     'paid after friend’s first qualifying buy': 'dibayar selepas pembelian layak pertama rakan',
-    'Auto-issued on DOB · contracted trigger': 'Terbit auto pada Tarikh Lahir · pencetus kontrak',
-    'Customer Referral Programme': 'Program Rujukan Pelanggan', 'Voucher validity': 'Kesahihan baucar',
+    'Auto-issued on DOB · contracted trigger': 'Dikeluarkan auto pada Tarikh Lahir · pencetus kontrak',
+    'Customer Referral Programme': 'Program Rujukan Pelanggan', 'Voucher validity': 'Tempoh sah baucar',
 
     /* ---- vouchers ---- */
     'ACTIVE': 'AKTIF', 'USED': 'TELAH GUNA', 'EXPIRED': 'LUPUT', 'LOCKED': 'TERKUNCI',
     'Voucher': 'Baucar', 'VOUCHER': 'BAUCAR', 'Voucher Pool': 'Kumpulan Baucar', 'Voucher Stats': 'Statistik Baucar',
     'Voucher credit earned': 'Kredit baucar diperoleh', 'Voucher expiring soon': 'Baucar akan luput tidak lama lagi',
     'Vouchers · per week': 'Baucar · setiap minggu', 'Recent Redemptions': 'Tebusan Terkini',
-    'Redemption Trend': 'Trend Tebusan', 'Redemption rules': 'Peraturan tebusan', 'Redeemed / Issued': 'Ditebus / Diterbitkan',
-    'Issued': 'Diterbitkan', 'Policy': 'Dasar', 'When': 'Bila', 'In store': 'Di kedai', 'GIFT': 'HADIAH',
+    'Redemption Trend': 'Trend Tebusan', 'Redemption rules': 'Peraturan tebusan', 'Redeemed / Issued': 'Ditebus / Dikeluarkan',
+    'Issued': 'Dikeluarkan', 'Policy': 'Dasar', 'When': 'Bila', 'In store': 'Di kedai', 'GIFT': 'HADIAH',
     'Applied at checkout': 'Digunakan semasa pembayaran', 'Member presents': 'Ahli menunjukkan',
     'Cashier enters it': 'Juruwang memasukkannya', 'the voucher QR or code from their app': 'QR atau kod baucar dari aplikasi mereka',
     'in New Sale → Voucher (scan or type)': 'dalam Jualan Baharu → Baucar (imbas atau taip)',
@@ -150,18 +150,18 @@
     'Not valid on workmanship (upah)': 'Tidak sah untuk upah',
     'Applies to BNPL / installment purchases too': 'Turut terpakai untuk pembelian BNPL / ansuran',
     'one per transaction, before any BNPL split': 'satu setiap transaksi, sebelum sebarang pecahan BNPL',
-    'Points Liability': 'Liabiliti Mata',
+    'Points Liability': 'Tanggungan Mata',
 
     /* ---- referrals ---- */
     'Referral Ledger': 'Lejar Rujukan', 'Total Referrals': 'Jumlah Rujukan', 'Ref ID': 'ID Rujukan',
     'Conversion': 'Penukaran', 'Qualified': 'Layak', 'Qualified · reward due': 'Layak · ganjaran tertunggak',
-    'Reward Due': 'Ganjaran Tertunggak', 'Reward Issued': 'Ganjaran Diterbitkan', 'HQ approval': 'Kelulusan HQ',
+    'Reward Due': 'Ganjaran Tertunggak', 'Reward Issued': 'Ganjaran Dikeluarkan', 'HQ approval': 'Kelulusan HQ',
     'Awaiting HQ Approval': 'Menunggu Kelulusan HQ', 'held as voucher': 'disimpan sebagai baucar',
     'signed up → active': 'mendaftar → aktif', 'Rate card': 'Kad Kadar',
     /* referral programme dialog + voucher-only / how-to-redeem messaging */
     'Referral programme': 'Program Rujukan', 'Referral rate card': 'Kad Kadar Rujukan',
     'Jewellery reward': 'Ganjaran barang kemas', '916 jewellery · no cap': 'barang kemas 916 · tiada had',
-    'Gold bar / bullion': 'Jongkong emas / bulion', 'Flat rebate per weight': 'Rebat rata ikut berat',
+    'Gold bar / bullion': 'Jongkong emas / emas pelaburan', 'Flat rebate per weight': 'Rebat rata ikut berat',
     'see the referral rate card': 'lihat kad kadar rujukan', 'Qualifies': 'Kelayakan',
     "Referred friend's 1st purchase": 'Pembelian pertama rakan dirujuk', 'Reward form': 'Bentuk ganjaran',
     'In-store voucher only': 'Baucar dalam kedai sahaja', 'cannot be exchanged for cash': 'tidak boleh ditukar dengan tunai',
@@ -187,7 +187,7 @@
     'Search this outlet’s members…': 'Cari ahli cawangan ini…',
     'Search this outlet’s plans…': 'Cari pelan cawangan ini…',
     'Every invoice rung up at this outlet — open any one for the full breakdown.': 'Setiap invois yang direkod di cawangan ini — buka mana-mana untuk perincian penuh.',
-    'Higher-purity gold earns fewer points per RM (higher unit value). Same for every tier.': 'Emas lebih tulen memperoleh mata lebih sedikit setiap RM (nilai seunit lebih tinggi). Sama untuk setiap peringkat.',
+    'Higher-purity gold earns fewer points per RM (higher unit value). Same for every tier.': 'Emas lebih tulen memperoleh mata lebih sedikit setiap RM (nilai setiap unit lebih tinggi). Sama untuk setiap peringkat.',
     'Members earn a gold-weight reward for every friend they bring in — no cap.': 'Ahli memperoleh ganjaran ikut berat emas bagi setiap rakan yang dibawa masuk — tiada had.',
     'Points calculated on the total bill including workmanship (upah).': 'Mata dikira atas jumlah bil termasuk upah.',
     'Points earned by gold grade on the total bill including workmanship — same rate for every tier.': 'Mata diperoleh mengikut gred emas atas jumlah bil termasuk upah — kadar sama untuk setiap peringkat.',
@@ -303,7 +303,7 @@
     'Must be used in a single transaction.': 'Mesti digunakan dalam satu transaksi.', 'Any unused balance is forfeited.': 'Sebarang baki tidak digunakan akan hangus.',
     'Cannot be exchanged for cash.': 'Tidak boleh ditukar dengan tunai.', 'Non-transferable.': 'Tidak boleh dipindah milik.',
     'One voucher per transaction; unused balance forfeited.': 'Satu baucar setiap transaksi; baki tidak digunakan akan hangus.',
-    'Auto-issued on your birthday.': 'Diterbitkan automatik pada hari lahir anda.', 'Converted from referral credit.': 'Ditukar daripada kredit rujukan.',
+    'Auto-issued on your birthday.': 'Dikeluarkan automatik pada hari lahir anda.', 'Converted from referral credit.': 'Ditukar daripada kredit rujukan.',
     'Converted from referral credit': 'Ditukar daripada kredit rujukan',
 
     /* referral-credit → voucher convert sheet */
@@ -316,7 +316,7 @@
     'Share with friends': 'Kongsi dengan rakan', 'How It Works': 'Cara Ia Berfungsi', 'Share your code': 'Kongsi kod anda',
     'Send your code to friends & family.': 'Hantar kod anda kepada rakan & keluarga.', 'They join & buy': 'Mereka sertai & beli',
     'Your friend signs up and makes their first qualifying purchase.': 'Rakan anda mendaftar dan membuat pembelian layak pertama mereka.',
-    'You earn credit': 'Anda peroleh kredit', 'Convert & redeem': 'Tukar & Tebus', 'Referring gold bars & bullion?': 'Merujuk jongkong emas & bulion?',
+    'You earn credit': 'Anda peroleh kredit', 'Convert & redeem': 'Tukar & Tebus', 'Referring gold bars & bullion?': 'Merujuk jongkong emas & emas pelaburan?',
     'Rates': 'Kadar', 'Give gold,': 'Beri emas,', 'get gold.': 'dapat emas.', 'Earn': 'Peroleh',
     'your friends purchase — no limit.': 'rakan anda beli — tiada had.', 'Your Referrals': 'Rujukan Anda',
     'No referrals yet — share your code above.': 'Tiada rujukan lagi — kongsi kod anda di atas.', 'Referral rewards': 'Ganjaran Rujukan',
@@ -382,7 +382,7 @@
     [/^(.+) · ([\d.,]+)-pt bonus queued$/, '$1 · bonus $2-mata dalam giliran'],
     [/^(.+) (Shopee PayLater|GrabPayLater|Atome|Boost PayFlex|Aeon Credit) schedule$/, '$1 jadual $2'],
     [/^(Atome|GrabPayLater|Shopee PayLater) · BNPL Sales · ([\d.,]+) months$/, '$1 · Jualan BNPL · $2 bulan'],
-    [/^Provider data last synced (.+)$/, 'Data pembekal disegerak kali akhir $1'],
+    [/^Provider data last synced (.+)$/, 'Data pembekal dikemas kini kali akhir $1'],
     [/^Across ([\d.,]+) outlets · auto-welcome sent$/, 'Di $1 cawangan · ucapan selamat datang auto dihantar'],
     [/^([\d.,]+) new members this week$/, '$1 ahli baharu minggu ini'],
     [/^([\d.,]+) new plans · last ([\d.,]+) days$/, '$1 pelan baharu · $2 hari lepas'],
@@ -477,8 +477,8 @@
 
     /* birthday reward (RM 150 in vouchers) composites */
     [/^Birthday reward · (\d+) of (\d+) \(RM ([\d,]+) total\)$/, 'Ganjaran Hari Lahir · $1 daripada $2 (RM $3 jumlah)'],
-    [/^([\d,]+) × RM ([\d,]+) vouchers \(RM ([\d,]+)\) · auto-issued on DOB$/, '$1 × baucar RM $2 (RM $3) · terbit auto pada Hari Lahir'],
-    [/^Birthday reward · RM ([\d,]+) in vouchers issued \((\d+) × RM ([\d,]+)\)\.$/, 'Ganjaran Hari Lahir · RM $1 dalam baucar diterbitkan ($2 × RM $3).'],
+    [/^([\d,]+) × RM ([\d,]+) vouchers \(RM ([\d,]+)\) · auto-issued on DOB$/, '$1 × baucar RM $2 (RM $3) · dikeluarkan auto pada Hari Lahir'],
+    [/^Birthday reward · RM ([\d,]+) in vouchers issued \((\d+) × RM ([\d,]+)\)\.$/, 'Ganjaran Hari Lahir · RM $1 dalam baucar dikeluarkan ($2 × RM $3).'],
     [/^RM ([\d,]+) in vouchers \((\d+) × RM ([\d,]+)\) · on DOB$/, 'RM $1 dalam baucar ($2 × RM $3) · pada Hari Lahir'],
 
     /* New-Sale item-row aria-labels + plan month + tier-helper composites */
