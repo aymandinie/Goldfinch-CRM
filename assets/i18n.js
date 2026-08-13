@@ -62,7 +62,8 @@
     'Claim a reward': 'Tuntut Ganjaran', 'Redeem your points': 'Tebus Mata Anda', 'Settled': 'Selesai',
     'Voided': 'Dibatalkan', 'Points balance': 'Baki Mata', 'Points Balance': 'Baki Mata',
     'How your tier works': 'Cara Peringkat Anda Berfungsi', 'How to redeem in-store': 'Cara Tebus di Kedai',
-    'spend on rewards': 'belanja untuk ganjaran', 'keeps your tier': 'mengekalkan peringkat anda',
+    'spend on rewards': 'belanja untuk ganjaran', 'keeps your tier': 'kekalkan peringkat',
+    'Happy Birthday': 'Selamat Hari Lahir', 'Good afternoon': 'Selamat Petang', 'Good morning': 'Selamat Pagi', 'Good evening': 'Selamat Malam',
     'redeemable points · spendable': 'mata boleh tebus · boleh dibelanja', 'Member profile': 'Profil Ahli',
     'Design code': 'Kod Reka Bentuk', 'Units sold': 'Unit Terjual', 'Material': 'Bahan', 'Voucher detail': 'Butiran Baucar',
     'Frequently asked': 'Soalan Lazim', 'Point conversion': 'Penukaran Mata', 'Full name': 'Nama Penuh',
@@ -474,6 +475,9 @@
     [/^([\d.,]+)(?:st|nd|rd|th) purchase$/, 'pembelian ke-$1'],
     [/^▲ ([\d.,]+) this week$/, '▲ $1 minggu ini'],
     [/^([\d.,]+) months$/, '$1 bulan'],
+
+    /* greeting (member name preserved) */
+    [/^Happy Birthday, (.+)!$/, 'Selamat Hari Lahir, $1!'],
 
     /* birthday reward (RM 150 in vouchers) composites */
     [/^Birthday reward · (\d+) of (\d+) \(RM ([\d,]+) total\)$/, 'Ganjaran Hari Lahir · $1 daripada $2 (RM $3 jumlah)'],
